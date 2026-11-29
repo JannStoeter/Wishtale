@@ -44,7 +44,6 @@ async function beginGhost(h){
   if(ghostBusy||S.auth.user)return;ghostBusy=true;S.ui.ghosting=true;
   const u=await startGhost();
   if(!u){S.ui.ghosting=false;ghostBusy=false;
-    if(S.ui.after==='guide'){S.ui.after=null;window.dispatchEvent(new Event('wishtale:firstguide'))}
     if(h==='abfotografieren'){S.ui.authMsg={type:'ok',text:'Zum Einlesen deines Wunschzettels brauchst du ein Konto. Mit Google geht das mit einem Klick.'};location.hash='#registrieren'}
     return}
   await enter(u);

@@ -11,7 +11,6 @@ import { Steps } from './steps.js';
 import { AppHint } from './appinstall.js';
 import { Tip } from './tips.js';
 import { occLine } from './occasion.js';
-import { canSearch } from './wishadd.js';
 
 /** Freundlicher Hinweis, solange das Profil noch dünn ist. Verschwindet für eine Woche, wenn man „Später“ wählt. */
 function Nudge(m){
@@ -39,19 +38,6 @@ export function sortWishes(list){
 export function ViewSeg(){return S.ui.preview?`<button class="btn ghost sm" data-act="preview" data-v="0">${ic('back','sm')}Zurück zu meinen Wünschen</button>`:`<button class="linkbtn viewlink" data-act="preview" data-v="1">${ic('eye','sm')}So sehen es deine Freunde</button>`}
 export const PreviewBanner=()=>`<div class="banner green" style="margin-top:12px">${ic('eye')}<span>So sieht deine Seite für Freunde aus. Alles, was du auf „Privat“ gestellt hast, und dein persönliches Feedback bleiben dabei verborgen.</span></div>`;
 /** Leere Wunschliste: ein einziges Feld, sonst nichts. Der Rest erscheint erst mit dem ersten Wunsch. */
-/** Leere Wunschliste (141, Jann): man sieht gleich, wie die Liste aussieht, und ein Knopf lädt zum ersten Wunsch ein. Wer noch nicht weiß, was, bekommt Ideen. */
-function EmptyWishes(m){
-  const kid=m.managed,n=esc(m.name),occ=!!m.occasion,ideas=!kid&&!occ&&canSearch();
-  const slot=`<li class="fw-slot" aria-hidden="true"><span class="fw-art"></span><span class="fw-lines"><span></span><span></span></span></li>`;
-  return `<section class="firstwish" aria-labelledby="fw-h">
-   <div class="pagehead">${occ?`<p class="eyebrow">${occLine(m)} · <button type="button" class="linkbtn" data-act="occedit">Bearbeiten</button></p><h1 id="fw-h">${n}</h1>`:`<p class="eyebrow">Meine Wünsche</p><h1 id="fw-h">${kid?`Hier beginnt die Wunschliste von ${n}`:'Hier beginnt deine Wunschliste'}</h1>`}</div>
-   <p class="fw-sub">${occ?'Trag ein, was ihr euch zu diesem Anlass wünscht. Diese Liste hat einen eigenen Link, deine Wunschliste bleibt davon unberührt.':kid?`Ein Spielzeug, ein Buch oder ein Ausflug, alles, worüber sich ${n} freuen würde, hat hier Platz.`:'Du musst noch nicht genau wissen, was du dir wünschst. Ein Produkt, ein Erlebnis oder eine grobe Richtung reicht für den Anfang.'}</p>
-   <ul class="fw-slots">${slot}${slot}${slot}</ul>
-   <button type="button" class="btn pri fw-add" data-act="modal" data-v="wish">${ic('plus','sm')}${kid||occ?'Wunsch hinzufügen':'Ersten Wunsch hinzufügen'}</button>
-   ${ideas?`<button type="button" class="btn ghost fw-ideas" data-act="modal" data-v="wish" data-tab="ideen">${ic('spark','sm')}Noch keine Idee? Lass dich inspirieren</button>`:''}
-   <p class="fw-alt">Schon eine Liste auf Papier oder bei Amazon? <button type="button" class="linkbtn" data-act="modal" data-v="zettel">Liste einlesen</button></p>
-  </section>`;
-}
 export const GLOGO='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>';
 /** Wunschliste ohne Konto (137): ein ruhiger Hinweis über der Liste, sichern geht mit Google in einem Klick oder per E-Mail. */
 function SaveHint(n){
@@ -71,15 +57,14 @@ export function Wuensche(){
   list=sortWishes(list);
   const used=[...new Set(m.wishes.map(w=>w.c))];
   const open=m.wishes.filter(w=>w.status==='offen'||w.status==='plan').length;
-  if(!m.wishes.length)return `<div class="wrap first">${m.managed&&!m.occasion?Tip():''}${EmptyWishes(m)}</div>`; // im leeren Kind-Konto passt nur der Elternteil-Hinweis (106)
   const active=(u.wc!=='alle'?1:0)+((u.wsort||'prio')!=='prio'?1:0);
   const filt=m.wishes.length>=6?`<details class="fsort"><summary>${ic('filter','sm')}Filtern und sortieren${active?` <span class="chip gold">${active}</span>`:''}</summary><div class="fsort-body">${used.length>1?`<label class="sortsel"><span class="vh">Kategorie</span><select class="sel sm" data-wc="1" aria-label="Kategorie"><option value="alle">Alle Kategorien</option>${used.map(c=>`<option value="${c}" ${u.wc===c?'selected':''}>${cat(c).n}</option>`).join('')}</select></label>`:''}${sortSeg()}${PrioKey()}<span class="desk-only">${densSeg(list.length)}</span></div></details>`:'';
-  const draft=guestDraft()||ghost(),occ=!!m.occasion,tip=occ||draft?'':Tip(); // Hinweis im passenden Moment steht über der Liste und ersetzt solange die übrigen (104)
+  const draft=guestDraft()||ghost(),occ=!!m.occasion,tip=occ||draft?'':Tip(),none=!m.wishes.length; // Hinweis im passenden Moment steht über der Liste und ersetzt solange die übrigen (104)
   const note=m.managed?`Als Elternteil siehst du, was reserviert oder gekauft ist. ${esc(m.name)} sieht es nicht.`:'Die Überraschung bleibt: Du siehst nie, ob jemand einen deiner Wünsche reserviert oder gekauft hat.';
   return `<div class="wrap">
    <div class="pagehead">${occ?`<p class="eyebrow">${occLine(m)} · <button type="button" class="linkbtn" data-act="occedit">Bearbeiten</button></p><h1>${esc(m.name)}</h1>`:`<p class="eyebrow">Meine Wünsche</p><h1${open&&!m.managed?' class="oneline"':''}>${open===0?(m.managed?`Hier beginnt die Wunschliste von ${esc(m.name)}`:'Hier beginnt deine Wunschliste'):m.managed?`${open} Wünsche von ${esc(m.name)}`:open===1?'1 Ding, über das ich mich freuen würde':`${open} Dinge, über die ich mich freuen würde`}</h1>`}</div>
    <div class="row homebar">${ViewSeg()}${m.handle||!S.auth.user||draft?`<button class="btn gold sm" data-act="share">Teilen</button>`:""}</div>
-   ${draft&&!S.ui.ghosting?SaveHint(open):''}
+   ${draft&&!S.ui.ghosting&&!none?SaveHint(open):''}
    ${newbarDone()||occ||draft?'':`<div class="newbar-wrap"><button class="newbar" data-act="newbar"><span class="nb-tag">Jetzt neu</span><span class="nb-t"><b>Einfach Wunschliste hochladen</b><small>Foto vom Wunschzettel oder Text, Wishtale macht daraus Wünsche</small></span>${ic('arrow','sm')}</button><button class="newbar-x" data-act="newbarx" aria-label="Hinweis ausblenden">×</button></div>`}
    ${tip}
    ${filt}
@@ -89,12 +74,12 @@ export function Wuensche(){
       status:m.managed&&(w.res||w.bought)?{text:w.bought?'Gekauft':'Reserviert',tone:w.bought?'me':'res'}:null,
       taken:false,
       ctx:'own'
-    })).join('')||`<p class="muted" style="font-size:16px">Dein erster Wunsch wartet schon auf dich. Schreib ihn auf, füge einen Link ein oder lies eine ganze Liste ein, und Wishtale macht den Rest.</p>`}</div>
+    })).join('')||`<p class="muted wempty">Hier erscheinen ${m.managed?`die Wünsche von ${esc(m.name)}`:'deine Wünsche'}.</p>`}</div>
    <p class="surprise">${ic('lock','sm')}<span>${note}</span></p>
    ${occ?'':HomeIdeas()}
    ${tip||occ||draft?'':Steps(m)||AppHint(open)||TasteHint()||Nudge(m)}
    ${AppPromo()}
    <div class="fabspace" aria-hidden="true"></div>
-   <div class="fab"><button class="btn pri" data-act="modal" data-v="wish">${ic('plus','sm')}Wunsch hinzufügen</button></div>
+   <div class="fab">${none?`<p class="fab-tip" aria-hidden="true">Hier fügst du ${m.managed?'den ersten Wunsch':'deinen ersten Wunsch'} hinzu</p>`:''}<button class="btn pri" data-act="modal" data-v="wish">${ic('plus','sm')}Wunsch hinzufügen</button></div>
   </div>`;
 }

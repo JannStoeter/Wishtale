@@ -131,7 +131,6 @@ export function route(){
     // Einstieg direkt in die Wunschliste (141): „Wunschliste anlegen“ öffnet sofort die eigene Liste. main.js legt still ein Gastkonto an (Suche, Ideen, Fotoimport wie mit Konto),
     // bis dahin und falls Supabase das nicht erlaubt, liegen die Wünsche im Entwurf im Browser (137) und wandern später mit (adoptDraft).
     setDemo(false);const d=ensureDraft();d.quick=true;S.ui.acct='draft';saveState();
-    if(h==='start'||h==='ohne-konto')S.ui.after='guide'; // „Wunschliste anlegen“ landet in der leeren Wunschliste mit den ersten Schritten (141, Jann: „maximal niedrige Hürde“)
     if(h!=='wuensche')history.replaceState(null,'',location.pathname+location.search+'#wuensche');
     S.ui.view='wuensche';
     window.dispatchEvent(new CustomEvent('wishtale:ghost',{detail:h||'wuensche'}));
@@ -163,7 +162,6 @@ export function route(){
   }
   render(true);
   if(S.ui.after==='zettel'&&S.auth.user){S.ui.after=null;S.ui.zt=null;S.ui.modal='zettel';render()}
-  if(S.ui.after==='guide'&&!S.ui.ghosting&&S.ui.view==='wuensche'){S.ui.after=null;window.dispatchEvent(new Event('wishtale:firstguide'))}
 }
 
 /* Gast-Profil aus der Datenbank laden. Gibt es das Handle dort nicht, greifen die lokalen Demo-Profile. */
