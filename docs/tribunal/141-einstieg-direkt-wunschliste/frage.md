@@ -20,3 +20,5 @@ Umsetzung (Pull Request):
 Nötig in Supabase (Jann, erledigt am 29.11.2026): „Allow anonymous sign-ins“ und „Allow manual linking“ an. Empfohlen: CAPTCHA später, falls Missbrauch auftaucht (Supabase begrenzt anonyme Anmeldungen je IP auf 30 pro Stunde).
 
 Nachtrag Jann (29.11.2026): „Mergen. Nur das Email Template habe ich noch nicht geändert - wofür brauche ich das Template? … auch wenn wir ein stilles Konto anlegen muss es für den Nutzer wie eine Registration sein“. Darum sichert E-Mail jetzt per normaler Registrierung (`signUp`, Mail „Confirm signup“), die Wünsche reisen als Entwurf mit (`stashGhost()`, `user_metadata.draft`, `adoptDraft()`), das Gastkonto löscht der Cron nach 30 Tagen. Die Vorlage „Change email address“ bleibt unverändert und wird nicht gebraucht.
+
+Nachtrag Jann (29.11.2026): „Ich finde die Wunschliste muss wie in echt passieren … Ich hätte da ja gern die ganz normale Wunsch hinzufügen Ansicht“. `#start` öffnet jetzt gleich das Fenster „Neuer Wunsch“ mit Ideen, Suchen und Eingeben (ohne Gastkonto nur das Formular).
