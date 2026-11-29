@@ -46,18 +46,19 @@ const err0=()=>S.auth.error?`<div class="banner" style="margin-bottom:14px"><spa
 /** Gastkonto sichern oder in ein bestehendes Konto wechseln (141). Kein Passwort beim Sichern: Die Adresse wird bestätigt, anmelden geht später per Link oder Google. */
 function GhostLogin(tab,m,busy,err){
   const msg=m?`<div class="banner ${m.type==='ok'?'green':''}" role="status" style="margin-bottom:14px"><span>${esc(m.text)}</span></div>`:'';
-  const g=S.ui.google?`<button type="button" class="btn gbtn" data-act="google" data-v="${tab==='up'?'up':'in'}" ${busy?'disabled':''}>${GL}<span>${tab==='up'?'Mit Google sichern':'Mit Google anmelden'}</span></button><div class="auth-or" aria-hidden="true"><span>oder mit E-Mail</span></div>`:'';
+  const g=S.ui.google?`<button type="button" class="btn gbtn" data-act="google" data-v="${tab==='up'?'up':'in'}" ${busy?'disabled':''}>${GL}<span>${tab==='up'?'Mit Google registrieren':'Mit Google anmelden'}</span></button><div class="auth-or" aria-hidden="true"><span>oder mit E-Mail</span></div>`:'';
   return `<div class="wrap"><div class="authcard">
    <p class="eyebrow">Wishtale</p>
-   <h1>${tab==='up'?'Sichere deine Wunschliste':'Schön, dich wiederzusehen'}</h1>
+   <h1>${tab==='up'?'Konto anlegen':'Schön, dich wiederzusehen'}</h1>
    <p class="muted" style="margin:6px 0 18px">${tab==='up'?'Mit einem Konto bleiben deine Wünsche, und du kannst sie teilen.':'Melde dich an, und die Wünsche, die du gerade eingetragen hast, kommen mit in dein Konto.'}</p>
-   <div class="seg" role="tablist" style="margin-bottom:16px"><button role="tab" aria-selected="${tab==='in'}" class="${tab==='in'?'on':''}" data-act="authtab" data-v="in">Ich habe ein Konto</button><button role="tab" aria-selected="${tab==='up'}" class="${tab==='up'?'on':''}" data-act="authtab" data-v="up">Sichern</button></div>
+   <div class="seg" role="tablist" style="margin-bottom:16px"><button role="tab" aria-selected="${tab==='in'}" class="${tab==='in'?'on':''}" data-act="authtab" data-v="in">Ich habe ein Konto</button><button role="tab" aria-selected="${tab==='up'}" class="${tab==='up'?'on':''}" data-act="authtab" data-v="up">Registrieren</button></div>
    ${err}${msg}${g}
    ${tab==='up'?`<form data-form="signup" class="authform">
      <div class="fld"><label for="an">Dein Vorname</label><input id="an" name="name" class="inp" required maxlength="60" autocomplete="given-name"></div>
      <div class="fld"><label for="ae">E-Mail</label><input id="ae" name="email" type="email" class="inp" required autocomplete="email" value="${esc(S.ui.authEmail||'')}"></div>
-     <button class="btn pri" type="submit" ${busy?'disabled':''}>Wunschliste sichern</button>
-     <p class="disc" style="margin:0">Wir schicken dir einen Link zur Bestätigung. Wie wir mit deinen Daten umgehen, steht in der <a href="/datenschutz">Datenschutzerklärung</a>.</p></form>`
+     <div class="fld"><label for="ap">Passwort (mindestens 8 Zeichen)</label><input id="ap" name="password" type="password" class="inp" required minlength="8" autocomplete="new-password"></div>
+     <button class="btn pri" type="submit" ${busy?'disabled':''}>Konto anlegen</button>
+     <p class="disc" style="margin:0">Deine Wünsche kommen mit ins Konto. Wie wir mit deinen Daten umgehen, steht in der <a href="/datenschutz">Datenschutzerklärung</a>.</p></form>`
    :`<form data-form="signin" class="authform">
      <div class="fld"><label for="ae">E-Mail</label><input id="ae" name="email" type="email" class="inp" required autocomplete="email" value="${esc(S.ui.authEmail||'')}"></div>
      <div class="fld"><label for="ap">Passwort</label><input id="ap" name="password" type="password" class="inp" required autocomplete="current-password"></div>

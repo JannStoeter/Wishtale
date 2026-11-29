@@ -95,8 +95,6 @@ export const ghostGoogle = () => {
   try { sessionStorage.setItem('wishtale:ghostlink', '1'); } catch { /* egal */ }
   return sb.auth.linkIdentity({ provider: 'google', options: { redirectTo: redirectUrl(), queryParams: { prompt: 'select_account' } } });
 };
-/** Gastkonto per E-Mail sichern: Supabase schickt eine Bestätigung an die Adresse, danach ist es ein normales Konto (Anmelden per Link, Passwort jederzeit über „Passwort vergessen“). */
-export const ghostEmail = (name, email) => sb.auth.updateUser({ email, data: { full_name: name } }, { emailRedirectTo: redirectUrl() });
 /** Profilname nach dem Sichern: Gastkonten heißen „Ich“, bis ein Name bekannt ist. */
 export function nameFromUser(user) {
   const m = user && user.user_metadata || {};

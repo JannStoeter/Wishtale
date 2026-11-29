@@ -44,7 +44,7 @@ import { ZmRow } from './views/zettel.js';
 import { createInvite, listInvites, revokeInvite, inviteLink, saveLocal, adoptInvite } from './lib/invite.js';
 import { showScene, stopWelcome, markWelcomed } from './views/welcome.js';
 import { guestRpc, guestToken } from './lib/remote.js';
-import { signIn, signUp, magicLink, signOut, friendly, errKind, resendSignup, resetPassword, setPassword, signInGoogle, ghostGoogle, ghostEmail, stashGhost } from './lib/auth.js';
+import { signIn, signUp, magicLink, signOut, friendly, errKind, resendSignup, resetPassword, setPassword, signInGoogle, ghostGoogle, stashGhost } from './lib/auth.js';
 
 export const MONTHS=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 export 
@@ -773,18 +773,18 @@ document.addEventListener('submit',e=>{
     if(kind==='signup')track('signup_submit',{path:'/app/'});
     S.ui.authBusy=true;S.ui.authMsg=null;S.ui.authEmail=email;render();
     const g=ghost();
-    if(g&&kind!=='signup')stashGhost(); // in ein bestehendes Konto wechseln: Wünsche aus dem Gastkonto kommen mit (141)
-    const job=g&&kind==='signup'?ghostEmail((fd.get('name')||'').trim(),email):kind==='signin'?signIn(email,pw):kind==='signup'?signUp((fd.get('name')||'').trim(),email,pw):magicLink(email);
+    // Gastkonto (141): Mit E-Mail ist es eine ganz normale Registrierung (Mail „Bestätige dein Wishtale“). Die Wünsche reisen als Entwurf mit und landen über adoptDraft() im neuen Konto, das Gastkonto räumt der Cron weg.
+    if(g)stashGhost();
+    const job=kind==='signin'?signIn(email,pw):kind==='signup'?signUp((fd.get('name')||'').trim(),email,pw):magicLink(email);
     job.then(({data,error})=>{
       S.ui.authBusy=false;
       if(g&&!error){
-        if(kind==='signup'){track('step',{label:'ghost_save:email',path:'/app/'});S.ui.authSent={kind:'ghost',email};render();return}
         if(kind==='signin'){location.hash='#wuensche';location.reload();return}
       }
       if(error){if(kind==='signup')track('step',{label:'signup_err:'+errKind(error),path:'/app/'});S.ui.authMsg={type:'error',text:friendly(error)};render();return}
       // Schon registrierte Adresse: Supabase meldet keinen Fehler, schickt aber auch keine Mail
       if(kind==='signup'&&data&&data.user&&data.user.identities&&data.user.identities.length===0){track('step',{label:'signup_err:exists',path:'/app/'});S.ui.authMsg={type:'error',text:friendly({message:'already registered'})};render();return}
-      if(kind==='signup')track('step',{label:'signup_sent',path:'/app/'});
+      if(kind==='signup')track('step',{label:g?'ghost_save:email':'signup_sent',path:'/app/'});
       if(kind==='signup'&&!data.session)S.ui.authSent={kind:'signup',email};
       else if(kind==='magic')S.ui.authSent={kind:'magic',email};
       render();
