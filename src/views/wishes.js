@@ -11,6 +11,7 @@ import { Steps } from './steps.js';
 import { AppHint } from './appinstall.js';
 import { Tip } from './tips.js';
 import { occLine } from './occasion.js';
+import { canSearch } from './wishadd.js';
 
 /** Freundlicher Hinweis, solange das Profil noch dünn ist. Verschwindet für eine Woche, wenn man „Später“ wählt. */
 function Nudge(m){
@@ -38,17 +39,16 @@ export function sortWishes(list){
 export function ViewSeg(){return S.ui.preview?`<button class="btn ghost sm" data-act="preview" data-v="0">${ic('back','sm')}Zurück zu meinen Wünschen</button>`:`<button class="linkbtn viewlink" data-act="preview" data-v="1">${ic('eye','sm')}So sehen es deine Freunde</button>`}
 export const PreviewBanner=()=>`<div class="banner green" style="margin-top:12px">${ic('eye')}<span>So sieht deine Seite für Freunde aus. Alles, was du auf „Privat“ gestellt hast, und dein persönliches Feedback bleiben dabei verborgen.</span></div>`;
 /** Leere Wunschliste: ein einziges Feld, sonst nichts. Der Rest erscheint erst mit dem ersten Wunsch. */
+/** Leere Wunschliste (141, Jann): man sieht gleich, wie die Liste aussieht, und ein Knopf lädt zum ersten Wunsch ein. Wer noch nicht weiß, was, bekommt Ideen. */
 function EmptyWishes(m){
-  const kid=m.managed,n=esc(m.name),occ=!!m.occasion;
+  const kid=m.managed,n=esc(m.name),occ=!!m.occasion,ideas=!kid&&!occ&&canSearch();
+  const slot=`<li class="fw-slot" aria-hidden="true"><span class="fw-art"></span><span class="fw-lines"><span></span><span></span></span></li>`;
   return `<section class="firstwish" aria-labelledby="fw-h">
-   ${occ?`<p class="eyebrow">${occLine(m)} · <button type="button" class="linkbtn" data-act="occedit">Bearbeiten</button></p>`:''}
-   <h1 id="fw-h">${occ?n:kid?`Was wünscht sich ${n}?`:'Was wünschst du dir?'}</h1>
-   <p class="fw-sub">${occ?'Trag ein, was ihr euch zu diesem Anlass wünscht. Diese Liste hat einen eigenen Link, deine Wunschliste bleibt davon unberührt.':'Schreib einfach auf, was dir einfällt. Ein Produkt, ein Erlebnis oder eine Idee reicht.'}</p>
-   <form data-form="firstwish" class="fw-form">
-    <label class="vh" for="fw-t">${kid?'Wunsch':'Dein erster Wunsch'}</label>
-    <input id="fw-t" name="t" class="inp big" placeholder="${kid?'z. B. SIKU Traktor':'z. B. Hochwertige Pfanne'}" autocomplete="off" maxlength="120">
-    <button class="btn pri" type="submit">Weiter ${ic('arrow','sm')}</button>
-   </form>
+   <div class="pagehead">${occ?`<p class="eyebrow">${occLine(m)} · <button type="button" class="linkbtn" data-act="occedit">Bearbeiten</button></p><h1 id="fw-h">${n}</h1>`:`<p class="eyebrow">Meine Wünsche</p><h1 id="fw-h">${kid?`Hier beginnt die Wunschliste von ${n}`:'Hier beginnt deine Wunschliste'}</h1>`}</div>
+   <p class="fw-sub">${occ?'Trag ein, was ihr euch zu diesem Anlass wünscht. Diese Liste hat einen eigenen Link, deine Wunschliste bleibt davon unberührt.':kid?`Ein Spielzeug, ein Buch oder ein Ausflug, alles, worüber sich ${n} freuen würde, hat hier Platz.`:'Du musst noch nicht genau wissen, was du dir wünschst. Ein Produkt, ein Erlebnis oder eine grobe Richtung reicht für den Anfang.'}</p>
+   <ul class="fw-slots">${slot}${slot}${slot}</ul>
+   <button type="button" class="btn pri fw-add" data-act="modal" data-v="wish">${ic('plus','sm')}${kid||occ?'Wunsch hinzufügen':'Ersten Wunsch hinzufügen'}</button>
+   ${ideas?`<button type="button" class="btn ghost fw-ideas" data-act="modal" data-v="wish" data-tab="ideen">${ic('spark','sm')}Noch keine Idee? Lass dich inspirieren</button>`:''}
    <p class="fw-alt">Schon eine Liste auf Papier oder bei Amazon? <button type="button" class="linkbtn" data-act="modal" data-v="zettel">Liste einlesen</button></p>
   </section>`;
 }
