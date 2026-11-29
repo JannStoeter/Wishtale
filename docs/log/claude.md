@@ -510,3 +510,10 @@ Einträge nach `docs/log/README.md`, neue Einträge ans Ende.
 - Geprüft: ESLint, Build, npm test, Ablauf am Handy mit nachgestelltem Supabase (Playwright)
 - Datenbank und Dienste: keine Migration; in Supabase anonyme Anmeldung und manuelles Verknüpfen eingeschaltet (Jann); E-Mail-Weg als normale Registrierung, keine neue Mailvorlage
 - Zurücknehmen: Merge-Commit reverten (ohne Schalter in Supabase greift ohnehin der Entwurf im Browser)
+
+## 2026-11-29 · 141 · Leere Wunschliste mit geführten ersten Schritten
+- Auftrag: Jann im Projekt („Man landet immer erstmal in der leeren Wunsch Ansicht … per Button aufgefordert … mit einem Guide den wir schon haben aber etwas verbessern sollten“)
+- Geändert: src/views/wishes.js (`EmptyWishes`), src/lib/guide.js (Rundgang `wish`, `firstGuide`, `guideNext`, Platzierung), src/actions.js, src/render.js, src/main.js, src/styles/main.css, CLAUDE.md
+- Geprüft: ESLint, Build, Ablauf am Handy mit Gastkonto und mit Entwurf (Playwright, nachgestelltes Supabase)
+- Datenbank und Dienste: keine
+- Zurücknehmen: Merge-Commit reverten

@@ -1,4 +1,4 @@
-import { beginGuide, endGuide, guideClick, guideSubmit, focusGuideTarget, currentGuideStep, syncGuide } from './lib/guide.js';
+import { beginGuide, endGuide, guideClick, guideSubmit, guideNext, firstGuide, focusGuideTarget, currentGuideStep, syncGuide } from './lib/guide.js';
 import { markDone, markShared } from './lib/tips.js';
 window.addEventListener('wishtale:tips',()=>{if(!S.ui.modal)render()}); // Hinweis, der erst nach dem Nachladen feststeht (104/106)
 import { setNewbarDone } from './views/wishes.js';
@@ -326,6 +326,7 @@ const A={
  jump(el){document.getElementById(el.dataset.to)?.scrollIntoView({behavior:'smooth',block:'start'})},
  helptab(el){S.ui.helpTab=el.dataset.v;render();document.querySelector('.help-switch [aria-pressed="true"]')?.focus({preventScroll:true})},
  guidestart(el){if(!beginGuide(el.dataset.id))return;if(S.ui.view==='wuensche')render(true);else location.hash='#wuensche'},
+ guidenext(){guideNext();render(true)},
  guideend(){const step=currentGuideStep(),target=step&&document.querySelector(step.target);endGuide();document.querySelector('.guide-coach')?.remove();syncGuide();(target?.matches('input,button,textarea,a,select')?target:target?.querySelector('input,button,a,select')||(S.ui.modal?document.querySelector('.sheet input,.sheet button'):document.querySelector('.helpbtn')))?.focus({preventScroll:true})},
  guidefocus(){focusGuideTarget()},
  profilenext(el){
@@ -709,7 +710,7 @@ document.addEventListener('change',async e=>{
 document.addEventListener('change',e=>{if(e.target.name==='t'&&e.target.closest?.('form[data-form=wish]')&&!S.ui.editWish&&!e.target.dataset.skip){const v=e.target.value.trim().slice(0,120);if(S.ui.wr&&S.ui.wr.t===v&&S.ui.wr.st)return;previewWish(e.target.value)}}); // beim Verlassen des Feldes (zum Beispiel Klick auf „Passt“) nicht noch einmal suchen
 // Die Erkennung startet schon beim Tippen und Einfügen (nach kurzer Pause), nicht erst beim Verlassen des Feldes.
 // Bei offenem Fenster scrollt am Handy nur das Fenster selbst, nie die Wunschliste dahinter (iOS ignoriert overflow allein manchmal)
-window.addEventListener('wishtale:openwish',()=>{if(!S.ui.modal)A.modal({dataset:{v:'wish'}})}); // Einstieg (141): gleich das Fenster „Neuer Wunsch“
+window.addEventListener('wishtale:firstguide',()=>{if(firstGuide())render(true)}); // Einstieg (141): leere Wunschliste mit den ersten Schritten
 document.addEventListener('touchmove',e=>{if(!document.querySelector('.scrim'))return;if(!e.target.closest?.('.sheet,.drawer,.tour'))e.preventDefault()},{passive:false});
 document.addEventListener('toggle',e=>{if(e.target.classList?.contains('fsteps'))S.ui.stepsOpen=e.target.open},true);
 let recT;
@@ -911,7 +912,6 @@ document.addEventListener('submit',e=>{
     S.me.history.unshift({id:nid('h'),what,from:fd.get('from').trim(),when:`${MONTHS[+mo-1]} ${y}`,liked:fd.get('liked'),have:fd.get('have')==='1',again:fd.get('again')==='1',a:'gift',tone:S.me.history.length%6,kw:kwOf(what)});
     S.ui.modal=null;toast('Das Geschenk ist eingetragen.');render();
   }
-  if(kind==='firstwish'){const t=String(fd.get('t')||'').trim().slice(0,120);S.ui.editWish=null;S.ui.wishImg=null;S.ui.wr=null;S.ui.wtab='eingeben';S.ui.ws=null;S.ui.prefill=t;S.ui.modal='wish';render();setTimeout(()=>{S.ui.prefill=''},300);setTimeout(()=>{const f=wform();if(f&&t){f.elements.t.value=t;previewWish(t)}document.getElementById(t?'wl':'wt')?.focus({preventScroll:true})},60);return}
   if(kind==='wish'){
     // Doppelt? Einmal freundlich hinweisen, beim zweiten Klick trotzdem speichern.
     const dup=findDupe(S.me.wishes,{t:(fd.get('t')||'').trim(),link:(fd.get('link')||'').trim()},S.ui.editWish);
@@ -933,7 +933,7 @@ document.addEventListener('submit',e=>{
       {const nw=S.me.wishes[0];if(removed)skipImage(nw);else if(wantsImage(nw))setTimeout(()=>imgFill([nw],()=>{if(!S.ui.modal)render()}),50)} // echtes Produktbild im Hintergrund, eigenes Foto bleibt immer
       {const nw=S.me.wishes[0];if(wantsPrice(nw))setTimeout(()=>priceFill([nw],()=>{if(!S.ui.modal)render()}),1100)} // ohne Preis: echten Preis der Produktseite holen, nie schätzen
       {const nw=S.me.wishes[0];if(wantsAmazon(nw))setTimeout(()=>amzFill([nw],(w,r)=>{if(!S.ui.modal)render();toast('Wishtale hat genau dieses Produkt bei Amazon gefunden und verlinkt: '+r.title,{label:'Rückgängig',run:()=>{w.link='';render()}})}),900)} // direkte Produktseite statt Suche (111)
-      S.ui.modal=null;S.ui.wf='offen';S.ui.wc='alle';const ideas=!link&&k!=='erlebnis'&&!noSuggest&&!plan;S.ui.wr=null;toast(ideas?'Der Wunsch ist gespeichert, und deine Freunde sehen dazu passende Ideen von Wishtale.':'Der Wunsch ist gespeichert.',ideas?{label:'So sehen es Freunde',run:()=>{S.ui.preview=true;markStep('preview');render();scrollTo({top:0,behavior:'smooth'})}}:null);render();
+      S.ui.modal=null;S.ui.wf='offen';S.ui.wc='alle';const ideas=!link&&k!=='erlebnis'&&!noSuggest&&!plan;S.ui.wr=null;if(!S.ui.guide)toast(ideas?'Der Wunsch ist gespeichert, und deine Freunde sehen dazu passende Ideen von Wishtale.':'Der Wunsch ist gespeichert.',ideas?{label:'So sehen es Freunde',run:()=>{S.ui.preview=true;markStep('preview');render();scrollTo({top:0,behavior:'smooth'})}}:null);render();
     };
     if(fi.failed)toast('Das Bild konnte nicht gespeichert werden. Der Wunsch ist ohne Bild gespeichert, du kannst es später erneut versuchen.');
     S.ui.wishImg=null;done(fi.img,fi.src,fi.removed);
