@@ -517,3 +517,10 @@ Einträge nach `docs/log/README.md`, neue Einträge ans Ende.
 - Geprüft: ESLint, Build, Ablauf am Handy mit Gastkonto und mit Entwurf (Playwright, nachgestelltes Supabase)
 - Datenbank und Dienste: keine
 - Zurücknehmen: Merge-Commit reverten
+
+## 2026-11-29 · 141 · Gäste zählen im CMS nicht als Konto
+- Auftrag: Jann im Projekt („ein neues Konto liegt erst nach abgeschlossener Registrierung vor, das andere ist nur ein potenzieller Nutzer“)
+- Geändert: supabase/migrations/0034_accounts_not_ghosts.sql (`admin_usage`, `admin_funnel`), src/admin/usage.js, src/lib/auth.js (`ghost`, `from_ghost` in user_metadata), CLAUDE.md
+- Geprüft: ESLint, Build, Funktionen als Admin in einer zurückgerollten Transaktion aufgerufen
+- Datenbank und Dienste: Migration 0034 eingespielt (nur Lese-Funktionen, von Jann freigegeben)
+- Zurücknehmen: Funktionsfassungen aus 0011 und 0033 wieder einspielen, Merge-Commit reverten

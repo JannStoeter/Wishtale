@@ -44,7 +44,7 @@ const draftPayload = () => {
   return { interests: cut(d.interests), cats: cut(d.cats), brands: cut(d.brands), tries: cut(d.tries), nogos: cut(d.nogos), alts: cut(d.alts), quick: !!d.quick, wishes };
 };
 export const signUp = (name, email, password) =>
-  sb.auth.signUp({ email, password, options: { data: { full_name: name, draft: draftPayload(), utm: utmFromUrl(), invite: invitePayload() }, emailRedirectTo: redirectUrl() } });
+  sb.auth.signUp({ email, password, options: { data: { full_name: name, draft: draftPayload(), utm: utmFromUrl(), invite: invitePayload(), ...(isGhost(S.auth.user) ? { from_ghost: true } : {}) }, emailRedirectTo: redirectUrl() } });
 export const resendSignup = email =>
   sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: redirectUrl() } });
 export const magicLink = email =>
@@ -75,7 +75,7 @@ export const isGhost = user => !!(user && user.is_anonymous);
 /** Gastkonto anlegen. Gibt false zurück, wenn Supabase anonyme Anmeldung nicht erlaubt; dann bleibt der Entwurf im Browser (137). */
 export async function startGhost() {
   try {
-    const { data, error } = await sb.auth.signInAnonymously({ options: { data: { utm: utmFromUrl() } } });
+    const { data, error } = await sb.auth.signInAnonymously({ options: { data: { utm: utmFromUrl(), ghost: true } } });
     if (error || !data || !data.session) return false;
     return data.session.user;
   } catch { return false; }
