@@ -35,7 +35,7 @@ export async function mount(el) {
       ['Konto-Seite gesehen', s.register_view, 'Hier entscheidet sich, ob jemand ein Konto anlegt.'],
       ['Registrierung abgeschickt', s.submit + s.google, `${nf(s.submit)} mit E-Mail, ${nf(s.google)} mit Google`],
       ['„Schau in dein Postfach“ gesehen', s.sent, 'Danach fehlt nur noch der Klick auf den Link in der Mail.'],
-      ['Neue Konten (bestätigt)', F.accounts, 'Aus der Datenbank, inklusive Google'],
+      ['Neue Konten (Registrierung abgeschlossen)', F.accounts, 'Aus der Datenbank, inklusive Google, ohne Gäste'],
       ['Davon mit mindestens einem Wunsch', F.with_wish, ''],
     ];
     const top = Math.max(1, ...steps.map(x => +x[1] || 0));
@@ -48,6 +48,7 @@ export async function mount(el) {
      <ol class="funnel">${steps.map(([l, n, h], i) => `<li${i === worst ? ' class="fworst"' : ''}><div class="frow"><span>${esc(l)}</span><b>${nf(n)}</b></div><div class="fbar"><i style="width:${Math.min(100, Math.round(n / top * 100))}%"></i></div><small class="muted">${i ? `${pct(n, steps[i - 1][1])} vom Schritt davor` : ''}${h ? (i ? ' · ' : '') + esc(h) : ''}</small></li>`).join('')}</ol>
      ${worst > 0 ? `<p class="hint"><b>Größter Verlust:</b> zwischen „${esc(steps[worst - 1][0])}“ und „${esc(steps[worst][0])}“, hier gehen ${Math.round(100 - wv)} % verloren.</p>` : ''}
      <p class="hint">Bei der Einrichtung wählten ${nf(s.quick)} „Direkt Wünsche aufschreiben“ und ${nf(s.profile)} „Erst mein Profil einrichten“. Schritte innerhalb eines Tages gehören zusammen, über Tage hinweg erkennt Wishtale niemanden wieder. Konten werden der Herkunft über das Kürzel utm_source zugeordnet.</p>
+     ${s.ghost ? `<p class="hint"><b>Einstieg ohne Konto:</b> ${nf(s.ghost)} Gastlisten begonnen, ${nf(s.ghost_wish)} mit erstem Wunsch, ${nf(s.save_prompt)} haben „Sichern“ gesehen, ${nf(s.ghost_saved)} gesichert (Messung, nur innerhalb eines Tages verknüpft).</p>` : ''}
      ${F.errors.length ? `<p class="hint"><b>Fehler bei der Registrierung:</b> ${F.errors.map(e => `${esc(ERR[e.kind] || e.kind)} (${nf(e.n)})`).join(', ')}</p>` : ''}
      ${F.ctas.length ? `<p class="hint"><b>Geklickte Knöpfe:</b> ${F.ctas.map(c => `${esc(CTA(c.label))} (${nf(c.visitors)})`).join(', ')}</p>` : ''}</section>`;
   };
@@ -59,7 +60,7 @@ export async function mount(el) {
       ['Klick auf „Wishtale erstellen“ oder „Anmelden“', f.cta, ''],
       ['Einrichtung gestartet', f.start, ''],
       ['Konto-Formular abgeschickt', f.submit, 'Ein Teil bestätigt die E-Mail nicht.'],
-      ['Neue Konten (bestätigt)', f.accounts, 'Aus der Datenbank, nicht aus der Messung.'],
+      ['Neue Konten (Registrierung abgeschlossen)', f.accounts, 'Aus der Datenbank, ohne Gäste.'],
       ['Davon mit mindestens einem Wunsch', f.with_wish, 'Das ist die Zahl, auf die es ankommt.'],
     ];
     const top = Math.max(1, f.visitors, f.accounts);
@@ -68,6 +69,13 @@ export async function mount(el) {
     ${data.fn ? funnel(data.fn) : `<section class="card"><h2>Der Weg vom Besuch zum Wunsch</h2>
      <ol class="funnel">${steps.map(([l, n, h], i) => `<li><div class="frow"><span>${esc(l)}</span><b>${nf(n)}</b></div><div class="fbar"><i style="width:${Math.min(100, Math.round(n / top * 100))}%"></i></div><small class="muted">${i ? `${pct(n, steps[i - 1][1])} vom Schritt davor` : ''}${h ? (i ? ' · ' : '') + esc(h) : ''}</small></li>`).join('')}</ol>
      <p class="hint">Bei der Einrichtung wählten ${nf(f.quick)} „Direkt Wünsche aufschreiben“ und ${nf(f.profile)} „Erst mein Profil einrichten“. Besucher, die „Do Not Track“ nutzen, werden nicht gezählt, die Zahlen sind deshalb etwas niedriger als die Wirklichkeit.</p></section>`}
+    ${data.ghosts ? (() => { const g = data.ghosts, gs = [
+      ['Potenzielle Nutzer', g.potential, 'Haben über „Wunschliste anlegen“ oder „Abfotografieren“ eine eigene Liste ohne Konto begonnen.'],
+      ['Davon mit mindestens einem Wunsch', g.with_wish, ''],
+      ['Davon mit Konto', g.saved, 'Registrierung abgeschlossen, mit Google oder bestätigter E-Mail.'],
+    ], gt = Math.max(1, g.potential); return `<section class="card"><h2>Vom Gast zum Konto</h2>
+     <ol class="funnel">${gs.map(([l, n, h], i) => `<li><div class="frow"><span>${esc(l)}</span><b>${nf(n)}</b></div><div class="fbar"><i style="width:${Math.min(100, Math.round(n / gt * 100))}%"></i></div><small class="muted">${i ? `${pct(n, gs[i - 1][1])} vom Schritt davor` : ''}${h ? (i ? ' · ' : '') + esc(h) : ''}</small></li>`).join('')}</ol>
+     <p class="hint">Gäste zählen nicht als Konto. Gerade offen sind ${nf(g.open)} Gastlisten ohne Konto, Wishtale löscht sie 30 Tage nach der letzten Änderung. Darum werden ältere Zeiträume bei den potenziellen Nutzern mit der Zeit kleiner.</p></section>`; })() : ''}
     ${data.byArea && data.byArea.links ? (() => { const L = data.byArea.links; return `<section class="card"><h2>Geteilte Links</h2>
      <div class="stats">${[['Geöffnet', L.opens], ['Verschiedene Menschen', L.visitors], ['Davon am Handy', L.visitors ? pct(L.mobile, L.visitors) : '–'], ['Alle Gastaufrufe', L.guest_all]].map(([l, n]) => `<div class="stat"><b>${typeof n === 'number' ? nf(n) : n}</b><span>${l}</span></div>`).join('')}</div>
      ${days > 1 ? bars(L.daily, 'n', 'Geöffnete geteilte Links pro Tag') : ''}
