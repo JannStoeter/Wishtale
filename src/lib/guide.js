@@ -4,10 +4,9 @@ import { esc, ic } from './util.js';
 
 const step = (target, text, action = '', value = '', last = false) => ({ target, text, action, value, last });
 export const GUIDES = {
-  // Erste Schritte (141, Jann: „Man landet immer erstmal in der leeren Wunsch Ansicht … und wird dann direkt geführt“).
-  // Startet beim Einstieg mit leerer Liste einmal je Browser von selbst (firstGuide()) und bleibt in der Hilfe wählbar.
+  // Wählbar unter „Hilfe und Rundgang“; der Einstieg zeigt nur den leisen Hinweis am Knopf (141, Jann: „den Guide stelle ich mir viel dezenter vor“).
   wish: { icon: 'plus', title: 'Wunschliste erstellen', steps: [
-    step('.fw-add, .fab [data-v="wish"]', 'Tippe hier, um einen Wunsch hinzuzufügen. Du musst noch nicht genau wissen, was du dir wünschst.', 'modal', 'wish'),
+    step('.fab [data-v="wish"]', 'Tippe hier, um einen Wunsch hinzuzufügen. Du musst noch nicht genau wissen, was du dir wünschst.', 'modal', 'wish'),
     step('#wt, .wpane:not([hidden]) input, .wtabs', () => S.auth.user // mit Konto (auch Gastkonto) hat das Fenster die Reiter Ideen, Suchen, Eingeben
       ? 'Schreib einfach auf, was dir gefällt, ein Produkt, ein Erlebnis oder nur eine Richtung wie „etwas Schönes zum Lesen“. Unter „Suchen“ findest du Produkte mit Bild und Preis, unter „Ideen“ Vorschläge von Wishtale. Zum Schluss tippst du auf „Wunsch speichern“.'
       : 'Schreib einfach auf, was dir gefällt, ein Produkt, ein Erlebnis oder nur eine Richtung wie „etwas Schönes zum Lesen“. Hast du einen Shop-Link, füg ihn darunter ein. Zum Schluss tippst du auf „Wunsch speichern“.'),
@@ -55,13 +54,6 @@ export function guideSubmit(form) {
 }
 /** Schritte ohne eigene Aktion gehen mit „Weiter“ voran. */
 export function guideNext() { if (currentGuideStep()?.action === 'next') S.ui.guide.index++; }
-const FIRST = 'wishtale:guide-first';
-/** Beim Einstieg mit leerer Liste einmal je Browser die ersten Schritte zeigen (141). */
-export function firstGuide() {
-  if (S.ui.guide || S.ui.modal || S.me.wishes.length || S.me.managed || S.me.occasion) return false;
-  try { if (localStorage.getItem(FIRST)) return false; localStorage.setItem(FIRST, '1'); } catch { /* ohne Speicher trotzdem zeigen */ }
-  return beginGuide('wish');
-}
 export function Guide() {
   const g = S.ui.guide, s = currentGuideStep(); if (!s) return '';
   const text = typeof s.text === 'function' ? s.text() : s.text;

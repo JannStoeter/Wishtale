@@ -524,3 +524,10 @@ Einträge nach `docs/log/README.md`, neue Einträge ans Ende.
 - Geprüft: ESLint, Build, Funktionen als Admin in einer zurückgerollten Transaktion aufgerufen
 - Datenbank und Dienste: Migration 0034 eingespielt (nur Lese-Funktionen, von Jann freigegeben)
 - Zurücknehmen: Funktionsfassungen aus 0011 und 0033 wieder einspielen, Merge-Commit reverten
+
+## 2026-11-29 · 141 · Einstieg in die normale, leere Wunschliste
+- Auftrag: Jann im Projekt („einfach in der ganz normalen Wishtale Konto Seite starten ohne Wünsche - den Guide stelle ich mir viel dezenter vor“)
+- Geändert: src/views/wishes.js (leere Liste ohne eigene Seite, `.fab-tip`), src/lib/guide.js, src/actions.js, src/render.js, src/main.js, src/styles/main.css, CLAUDE.md
+- Geprüft: ESLint, Build, Einstieg am Handy mit Gastkonto (Playwright)
+- Datenbank und Dienste: keine
+- Zurücknehmen: Merge-Commit reverten
