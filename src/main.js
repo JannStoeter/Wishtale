@@ -117,6 +117,11 @@ async function boot(){
       if(adopted&&adopted.wishes)setTimeout(()=>toast(savedMsg(adopted.wishes)),500);
       else if(adopted==='quick'){if(fromLink&&!viaOAuth(session.user))setTimeout(()=>toast('Deine E-Mail ist bestätigt. Schreib jetzt einfach deinen ersten Wunsch auf.'),500)}
       else setTimeout(()=>toast(fromLink&&!viaOAuth(session.user)?'Deine E-Mail ist bestätigt, du bist angemeldet und dein Wishtale ist angelegt. Jetzt fehlen nur noch deine Wünsche.':'Dein Wishtale ist angelegt. Jetzt fehlen nur noch deine Wünsche.'),400);
+    }else if(fromLink&&isGhost(session.user)){
+      // Sichern hat nicht geklappt (bei Google abgebrochen oder ein anderer Fehler): weiter Gast, nichts verloren. Ehrlich sagen und den Dialog wieder anbieten.
+      history.replaceState(null,'',location.pathname+'#wuensche');
+      track('step',{label:'ghost_save:failed',path:'/app/'});
+      S.ui.saveWhy='failed';S.ui.modal='sichern';
     }else if(fromLink||!location.hash||['#login','#anmelden','#registrieren','#demo'].includes(location.hash)){
       history.replaceState(null,'',location.pathname+'#wuensche');
       if(fromLink)setTimeout(()=>toast(viaOAuth(session.user)?'Du bist mit Google angemeldet. Willkommen bei Wishtale.':'Deine E-Mail ist bestätigt und du bist jetzt angemeldet. Willkommen bei Wishtale.'),500);
@@ -124,7 +129,7 @@ async function boot(){
   }else if(fromLink){
     history.replaceState(null,'',location.pathname+'#anmelden');
   }
-  if(!session||isGhost(session.user)){if(!session)await loadGiven().catch(()=>{});googleOn().then(v=>{S.ui.google=v;if(v&&(!S.auth.user||isGhost(S.auth.user))&&(S.ui.view==='login'||S.ui.acct==='draft'||isGhost(S.auth.user))&&!S.ui.modal&&!document.activeElement?.matches?.('input'))render()})}
+  if(!session||isGhost(session.user)){if(!session)await loadGiven().catch(()=>{});googleOn().then(v=>{S.ui.google=v;if(v&&(!S.auth.user||isGhost(S.auth.user))&&(S.ui.view==='login'||S.ui.acct==='draft'||isGhost(S.auth.user))&&(!S.ui.modal||S.ui.modal==='sichern')&&!document.activeElement?.matches?.('input'))render()})}
   window.addEventListener('hashchange',route);
   watchShopClicks(); // Klicks zu Shops zählen, ohne Produkt (111)
   watchIgClicks('/app/'); // Folgen-Links zu Instagram (140)

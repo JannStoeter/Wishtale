@@ -531,3 +531,11 @@ Einträge nach `docs/log/README.md`, neue Einträge ans Ende.
 - Geprüft: ESLint, Build, Einstieg am Handy mit Gastkonto (Playwright)
 - Datenbank und Dienste: keine
 - Zurücknehmen: Merge-Commit reverten
+
+## 2026-12-02 · 141 · Ehrliche Meldung, wenn das Sichern eines Gastkontos scheitert
+- Auftrag: Jann im Projekt (Prüfung „Gast zu Google-Konto verknüpfen“, danach Reparatur der falschen Meldung)
+- Befund: Bricht ein Gast das Sichern mit Google ab oder liefert Supabase einen anderen Fehler als `identity_already_exists`, blieb die Person Gast, die App meldete aber „Deine E-Mail ist bestätigt und du bist jetzt angemeldet“. Wünsche gingen nie verloren.
+- Geändert: src/main.js (Fall `fromLink` bei Gastkonto: Sichern-Dialog mit `saveWhy='failed'`, Ereignis `step` `ghost_save:failed`, Google-Knopf erscheint auch bei offenem Sichern-Dialog), src/views/modals.js (`SaveModal()`: „Deine Liste ist noch nicht gesichert“)
+- Geprüft: ESLint, Build
+- Datenbank und Dienste: keine
+- Zurücknehmen: Merge-Commit reverten
