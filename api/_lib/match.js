@@ -4,7 +4,7 @@
  * Es geht nur der eingetippte Text raus, keine Profildaten.
  */
 import { complete, modelFor, fingerprint, cacheGet, cachePut } from './llm.js';
-import { webJson, pageCandidates, overlap, toks } from './imgsearch.js';
+import { webJson, pageCandidates, overlap, toks, shopHit } from './imgsearch.js';
 export { overlap };
 import { inspect } from './inspect.js';
 
@@ -73,6 +73,12 @@ export async function matchFor(text, fetchImpl = fetch, opts = {}) {
   const hit = await cacheGet(hash, fetchImpl);
   if (hit) return { match: hit, cached: true };
   if (opts.guard) await opts.guard();
+  // Nennt der Wunsch einen Partner-Shop („… vertbaudet“), sucht Wishtale dort und schlägt den Treffer samt Link vor (Dev 143).
+  const shop = await (opts.shop || shopHit)(t).catch(() => null);
+  if (shop) {
+    console.log('match-shop', JSON.stringify({ shop: shop.host, titel: shop.t.slice(0, 60) }));
+    return { match: { ok: true, conf: 0.9, src: 'web', t: shop.t, q: shop.q, price: shop.price, img: shop.img, host: shop.host, url: shop.url, lc: 0 } };
+  }
   // Modell und Websuche laufen gleichzeitig: Die gefundene Produktseite (echter Titel, Preis, Bild) hat Vorrang, sonst gilt die Einschätzung des Modells.
   const [r, web] = await Promise.all([
     complete({ tier: 'light', system: SYSTEM, content: user, maxTokens: 400, timeoutMs: 20000, effort: 'low', quick: true }, fetchImpl).catch(() => null),
