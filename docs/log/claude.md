@@ -561,7 +561,7 @@ Einträge nach `docs/log/README.md`, neue Einträge ans Ende.
 - Datenbank und Dienste: keine Migration, kein zusätzlicher Brave-Aufruf (eine kombinierte Suche, Rückfall auf Otto nur ohne Treffer)
 - Zurücknehmen: Merge-Commit reverten
 
-## 2026-12-02 · 142 · Neue Amazon-Partner-ID jannst26-2
+## 2026-12-02 · 142 · Neue Amazon-Partner-ID jannst26-21
 - Auftrag: Jann im Projekt (altes Partnerkonto geschlossen)
 - Geändert: src/lib/shops.js, api/_lib/imgsearch.js, src/actions.js, datenschutz.html, tests, promo, CLAUDE.md, Dev-Ordner 142, ENTSCHEIDUNGEN.md
 - Geprüft: ESLint, Tests (53), Build
@@ -572,5 +572,12 @@ Einträge nach `docs/log/README.md`, neue Einträge ans Ende.
 - Auftrag: Jann im Projekt („Login und signup muss trotzdem oben rechts bleiben auch beim leichten Einstieg“)
 - Geändert: src/views/shared.js, src/styles/main.css, CLAUDE.md
 - Geprüft: ESLint, Build, Kopfzeile am Handy (390 px, Playwright)
+- Datenbank und Dienste: keine
+- Zurücknehmen: Merge-Commit reverten
+
+## 2026-12-02 · 142 · Korrektur: Partner-ID heißt jannst26-21
+- Auftrag: Jann im Projekt („Der Amazon link ist falsch er lautet jannst26-21“)
+- Geändert: dieselben Dateien wie oben, `jannst26-2` → `jannst26-21`
+- Geprüft: ESLint, Tests, Build
 - Datenbank und Dienste: keine
 - Zurücknehmen: Merge-Commit reverten

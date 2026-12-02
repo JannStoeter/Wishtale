@@ -6,7 +6,7 @@
 const enc = encodeURIComponent;
 
 /* Amazon-PartnerNet Tracking-ID. Wird als ?tag=... an alle amazon.de-Links gehängt. */
-export const AMAZON_TAG = 'jannst26-2';
+export const AMAZON_TAG = 'jannst26-21';
 
 /** Pflichthinweis laut Amazon-PartnerNet-Teilnahmebedingungen. */
 export const AMAZON_DISCLOSURE = 'Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.';

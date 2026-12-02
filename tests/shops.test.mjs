@@ -35,7 +35,7 @@ test('Click Reference ist kurz und alphanumerisch', () => {
 });
 
 test('partnerLink: Amazon behält Tag-Logik, Awin-Links werden nicht doppelt verpackt', () => {
-  assert.match(partnerLink('https://www.amazon.de/dp/B000000000?tag=fremd-21', WID), /tag=jannst26-2/);
+  assert.match(partnerLink('https://www.amazon.de/dp/B000000000?tag=fremd-21', WID), /tag=jannst26-21/);
   const once = partnerLink(OTTO, WID);
   assert.equal(partnerLink(once, 'anders'), once);
   assert.equal(partnerLink('https://www.lecreuset.de/braeter', WID), 'https://www.lecreuset.de/braeter');
@@ -46,7 +46,7 @@ test('partnerOf und shopHost erkennen den echten Shop hinter Awin', () => {
   const a = partnerLink(OTTO, WID);
   assert.equal(partnerOf(a), 'otto');
   assert.equal(shopHost(a), 'otto.de');
-  assert.equal(partnerOf('https://www.amazon.de/s?k=x&tag=jannst26-2'), 'amazon');
+  assert.equal(partnerOf('https://www.amazon.de/s?k=x&tag=jannst26-21'), 'amazon');
   assert.equal(partnerOf(OTTO), null); // ohne Deeplink kein Partnerlink
   assert.equal(partnerOf('https://www.lecreuset.de/x'), null);
   assert.equal(shopHost('kaputt'), '');
@@ -73,7 +73,7 @@ test('Otto-Suche für Ideen läuft über Awin, Anzeige einmal je Karte', async (
   assert.equal((html.match(/Anzeige/g) || []).length, 1);
   assert.match(html, /Bei Amazon/); assert.match(html, /Bei Otto/);
   assert.doesNotMatch(ideaShops({ q: 'Kletterhalle', exp: true }), /sponsored|Anzeige/);
-  assert.match(ideaHref({ q: 'x' }), /amazon\.de\/s\?k=x&tag=jannst26-2/);
+  assert.match(ideaHref({ q: 'x' }), /amazon\.de\/s\?k=x&tag=jannst26-21/);
 });
 
 test('Vertbaudet und Spielemax laufen wie Otto über Awin (Dev 143)', async () => {
