@@ -540,6 +540,13 @@ Einträge nach `docs/log/README.md`, neue Einträge ans Ende.
 - Datenbank und Dienste: keine
 - Zurücknehmen: Merge-Commit reverten
 
+## 2026-12-02 · 143 · Vertbaudet und Spielemax über Awin
+- Auftrag: Jann im Projekt (Awin-Zusage für beide Shops, „kein extra Button“)
+- Geändert: src/lib/shops.js, src/lib/track.js, src/lib/linkname.js, src/admin/products.js, api/_lib/imgsearch.js, datenschutz.html, tests, CLAUDE.md, Dev-Ordner 143, ENTSCHEIDUNGEN.md
+- Geprüft: ESLint, Tests, Build
+- Datenbank und Dienste: keine Migration, kein zusätzlicher Brave-Aufruf (eine kombinierte Suche, Rückfall auf Otto nur ohne Treffer)
+- Zurücknehmen: Merge-Commit reverten
+
 ## 2026-12-02 · 142 · Neue Amazon-Partner-ID jannst26-2
 - Auftrag: Jann im Projekt (altes Partnerkonto geschlossen)
 - Geändert: src/lib/shops.js, api/_lib/imgsearch.js, src/actions.js, datenschutz.html, tests, promo, CLAUDE.md, Dev-Ordner 142, ENTSCHEIDUNGEN.md

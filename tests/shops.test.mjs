@@ -1,4 +1,4 @@
-/* Partnerlinks: Amazon-Tag und Awin-Deeplinks für Otto (node --test). */
+/* Partnerlinks: Amazon-Tag und Awin-Deeplinks für Otto, Vertbaudet und Spielemax (node --test). */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { withAwin, partnerLink, partnerOf, shopHost, awinTarget, clickRef, normUrl, AWIN_PUBLISHER } from '../src/lib/shops.js';
@@ -74,4 +74,22 @@ test('Otto-Suche für Ideen läuft über Awin, Anzeige einmal je Karte', async (
   assert.match(html, /Bei Amazon/); assert.match(html, /Bei Otto/);
   assert.doesNotMatch(ideaShops({ q: 'Kletterhalle', exp: true }), /sponsored|Anzeige/);
   assert.match(ideaHref({ q: 'x' }), /amazon\.de\/s\?k=x&tag=jannst26-2/);
+});
+
+test('Vertbaudet und Spielemax laufen wie Otto über Awin (Dev 143)', async () => {
+  const { shopLabel } = await import('../src/lib/track.js');
+  const cases = [['https://www.vertbaudet.de/p/schlafsack', '11730', 'vertbaudet'], ['https://www.spielemax.de/p/holzeisenbahn', '118573', 'spielemax']];
+  for (const [url, mid, shop] of cases) {
+    const a = partnerLink(url, WID);
+    const u = new URL(a);
+    assert.equal(u.hostname, 'www.awin1.com');
+    assert.equal(u.searchParams.get('awinmid'), mid);
+    assert.equal(u.searchParams.get('awinaffid'), AWIN_PUBLISHER);
+    assert.equal(u.searchParams.get('ued'), url);
+    assert.equal(partnerOf(a), shop);
+    assert.equal(shopHost(a), new URL(url).hostname.replace(/^www\./, ''));
+    assert.equal(partnerLink(a, 'anders'), a);
+    assert.equal(shopLabel({ href: a, dataset: { place: 'wunsch' }, closest: () => null }, '#wuensche'), `${shop}.eigen.wunsch`);
+  }
+  assert.equal(withAwin('https://www.spielemax.de.example.com/p'), 'https://www.spielemax.de.example.com/p');
 });

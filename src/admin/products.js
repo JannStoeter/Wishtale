@@ -7,7 +7,7 @@ import { guessCategory } from '../lib/category.js';
 import { PRODUCTS, PRICE_DATE } from '../data/content.js';
 import { amazonUrl, WORLD_OF_CAT } from '../lib/products.js';
 
-export const PARTNERS = { amazon: 'Amazon', mydays: 'mydays', 'jochen-schweizer': 'Jochen Schweizer', otto: 'Otto', zalando: 'Zalando', thalia: 'Thalia', direkt: 'Direkt beim Hersteller', sonstige: 'Sonstige' };
+export const PARTNERS = { amazon: 'Amazon', mydays: 'mydays', 'jochen-schweizer': 'Jochen Schweizer', otto: 'Otto', vertbaudet: 'Vertbaudet', spielemax: 'Spielemax', zalando: 'Zalando', thalia: 'Thalia', direkt: 'Direkt beim Hersteller', sonstige: 'Sonstige' };
 const empty = () => ({ title: '', brand: '', category: 'wohnen', partner: 'amazon', url: '', price: '', image_url: '', note: '', active: true, featured: false, sort: 0 });
 
 export async function mount(el) {

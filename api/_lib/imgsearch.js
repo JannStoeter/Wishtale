@@ -300,7 +300,7 @@ export async function searchProducts(query, { fetchJson, read = inspect, load = 
   const key = process.env.BRAVE_SEARCH_API_KEY, q = clean(query);
   if (!q || (!key && !fetchJson)) return null;
   if (shop === 'amazon') return searchAmazon(q, { fetchJson, load, max: 8 });
-  if (shop === 'otto') return searchOtto(q, { fetchJson, read, load, max });
+  if (shop === 'otto') return searchOtto(q, { fetchJson, read, load, max, partners: true });
   const json = fetchJson ? await fetchJson(q) : await fetch('https://api.search.brave.com/res/v1/web/search?count=15&safesearch=strict&country=de&search_lang=de&q=' + encodeURIComponent(q + ' kaufen'), { headers: { 'x-subscription-token': key, accept: 'application/json' }, signal: AbortSignal.timeout(6000) }).then(r => (r.ok ? r.json() : null)).catch(() => null);
   if (!json) return null;
   const hosts = new Set();
@@ -375,26 +375,49 @@ export async function pictures(items, q, { images = braveImages, load = fetchIma
 /**
  * Otto: Produktseiten aus der Websuche, gelesen wie bei „Link lesen“ (Name, Preis, Bild der Seite). Klappt das Lesen nicht, bleibt der
  * Treffer mit Titel und dem Vorschaubild der Suchmaschine. Bilder lädt unser Server, der Link wird beim Anzeigen zum Awin-Partnerlink.
+ * Mit `partners` (Wunschsuche, Dev 143, Jann: „nur dass wir es bei der Suche berücksichtigen, kein extra Button“) fragt dieselbe Websuche
+ * auch Vertbaudet und Spielemax (Awin-Händler), ohne zusätzlichen Suchaufruf. Treffer dieser Shops zählen nur, wenn ihre Seite gelesen
+ * werden konnte und ein Produkt mit Bild zeigt, höchstens zwei je Suche. Liefert die kombinierte Suche nichts, fragt Wishtale wie
+ * bisher nur Otto (Suchoperatoren sind bei Brave noch experimentell).
  */
-export async function searchOtto(q, { fetchJson, read = inspect, load = fetchImage, max = 6, maxBytes = 600000 } = {}) {
-  const json = await braveWeb('site:otto.de ' + q, 20, fetchJson);
-  if (!json) return null;
+const PARTNER_SITES = ['vertbaudet.de', 'spielemax.de'];
+const isOtto = h => /(^|\.)otto\.de$/i.test(h);
+const partnerSite = h => PARTNER_SITES.find(d => h === d || h.endsWith('.' + d)) || '';
+function shopCands(json, q, partners) {
   const seen = new Set();
-  const cands = (json?.web?.results || []).map(r => {
+  return (json?.web?.results || []).map(r => {
     let u; try { u = new URL(r.url); } catch { return null; }
-    if (!/(^|\.)otto\.de$/i.test(u.hostname) || !/^\/p\//.test(u.pathname)) return null;
-    const id = u.pathname.replace(/\/$/, '');
+    const h = u.hostname.toLowerCase();
+    if (isOtto(h)) {
+      if (!/^\/p\//.test(u.pathname)) return null;
+      const id = u.pathname.replace(/\/$/, '');
+      if (seen.has(id)) return null; seen.add(id);
+      return { url: 'https://www.otto.de' + u.pathname, host: 'otto.de', title: cleanShopTitle(String(r.title || '').replace(/\s*[|–-]\s*OTTO\s*$/i, '')), thumb: r?.thumbnail?.src || r?.thumbnail?.original || '' };
+    }
+    const site = partners && partnerSite(h);
+    if (!site || u.protocol !== 'https:' || u.pathname.length < 2 || NOT_PRODUCT.test(u.pathname)) return null;
+    const id = site + u.pathname.replace(/\/$/, '');
     if (seen.has(id)) return null; seen.add(id);
-    return { url: 'https://www.otto.de' + u.pathname, title: cleanShopTitle(String(r.title || '').replace(/\s*[|–-]\s*OTTO\s*$/i, '')), thumb: r?.thumbnail?.src || r?.thumbnail?.original || '' };
-  }).filter(c => c && c.title && relevant(q, c.title)).slice(0, max);
+    return { url: u.href, host: site, partner: true, title: cleanShopTitle(String(r.title || '')), thumb: '' };
+  }).filter(c => c && c.title && relevant(q, c.title));
+}
+export async function searchOtto(q, { fetchJson, read = inspect, load = fetchImage, max = 6, maxBytes = 600000, partners = false } = {}) {
+  let json = await braveWeb(partners ? `${q} site:otto.de OR ${PARTNER_SITES.map(d => 'site:' + d).join(' OR ')}` : 'site:otto.de ' + q, 20, fetchJson);
+  let cands = json ? shopCands(json, q, partners) : [];
+  if (partners && !cands.length) { json = await braveWeb('site:otto.de ' + q, 20, fetchJson); cands = json ? shopCands(json, q, false) : []; }
+  if (!json) return null;
+  const others = cands.filter(c => c.partner).slice(0, 2), otto = cands.filter(c => !c.partner);
+  cands = [...otto.slice(0, Math.max(max - others.length, Math.min(max, 4))), ...others].slice(0, max);
   const within = (p, ms) => Promise.race([p.catch(() => null), new Promise(r => setTimeout(() => r(null), ms))]);
   const out = await Promise.all(cands.map(async c => {
     const p = await within(read(c.url), 6500);
+    if (c.partner && !(p && p.title && p.imageUrl)) return null; // Kategorie- oder Ratgeberseiten fallen so heraus
     const img = (p && p.imageUrl) || c.thumb;
     const image = img ? await within(load(img), 5000) : null;
-    return { t: cleanShopTitle((p && p.title) || c.title).slice(0, 160), price: p ? eur(p) : null, url: c.url, host: 'otto.de', image: image && image.data.length <= maxBytes ? image : null };
+    if (c.partner && !(image && image.data.length <= maxBytes)) return null;
+    return { t: cleanShopTitle((p && p.title) || c.title).slice(0, 160), price: p ? eur(p) : null, url: c.url, host: c.host, image: image && image.data.length <= maxBytes ? image : null };
   }));
-  return out;
+  return out.filter(Boolean);
 }
 
 /*

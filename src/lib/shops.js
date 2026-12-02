@@ -21,13 +21,15 @@ export function withAmazonTag(url) {
 }
 
 /*
- * Awin (Publisher 3165716). Je zugesagtem Programm eine Händler-ID (awinmid). Bisher nur Otto DE.
+ * Awin (Publisher 3165716). Je zugesagtem Programm eine Händler-ID (awinmid): Otto DE, Vertbaudet DE und Spielemax DE.
  * Gespeichert wird immer die ursprüngliche Shop-Adresse, der Awin-Deeplink entsteht erst beim Anzeigen (partnerLink),
  * damit das Bearbeiten-Feld die echte Adresse zeigt und eine geänderte ID sofort überall gilt.
  */
 export const AWIN_PUBLISHER = '3165716';
 export const AWIN_MERCHANTS = [
   { shop: 'otto', name: 'Otto', mid: '14336', host: /(^|\.)otto\.de$/i },
+  { shop: 'vertbaudet', name: 'Vertbaudet', mid: '11730', host: /(^|\.)vertbaudet\.de$/i },
+  { shop: 'spielemax', name: 'Spielemax', mid: '118573', host: /(^|\.)spielemax\.de$/i },
 ];
 const AWIN_HOST = /(^|\.)awin1\.com$/i;
 
@@ -59,7 +61,7 @@ export function awinTarget(url) {
   } catch { return null; }
 }
 
-/** Shop, den ein Partnerlink erreicht: 'amazon', 'otto' oder null (kein Partnerlink). */
+/** Shop, den ein Partnerlink erreicht: 'amazon', ein Awin-Händler ('otto', 'vertbaudet', 'spielemax') oder null (kein Partnerlink). */
 export function partnerOf(url) {
   const real = awinTarget(url) || url;
   try { if (/(^|\.)amazon\.de$/i.test(new URL(real).hostname)) return 'amazon'; } catch { return null; }
