@@ -25,7 +25,7 @@ export function nameFromLink(raw) {
  * wie „online kaufen“, „| OTTO“ oder „bei Thalia“. Übrig bleibt nur der Produktname. Wird beim Lesen eines Links (Server) und für
  * ältere Wünsche (tidyNames in namefix.js) genutzt. Ändert nichts, wenn danach weniger als zwei Zeichen übrig wären.
  */
-const SHOPS = 'otto|thalia|hugendubel|weltbild|douglas|zalando|mediamarkt|media markt|saturn|galaxus|kaufland|ikea|lidl|tchibo|bonprix|baur|conrad|cyberport|notebooksbilliger|jpc|osiander|decathlon|globetrotter|bergfreunde|about you|lego|mytoys|smyths toys|rossmann|dm|flaconi|parfumdreams|bücher\\.de|buecher\\.de';
+const SHOPS = 'otto|vertbaudet|spielemax|thalia|hugendubel|weltbild|douglas|zalando|mediamarkt|media markt|saturn|galaxus|kaufland|ikea|lidl|tchibo|bonprix|baur|conrad|cyberport|notebooksbilliger|jpc|osiander|decathlon|globetrotter|bergfreunde|about you|lego|mytoys|smyths toys|rossmann|dm|flaconi|parfumdreams|bücher\\.de|buecher\\.de';
 const TAIL = [
   new RegExp(`\\s*(?:[|–—:-]|\\bbei|\\bim|\\bvon)\\s*(?:${SHOPS})(?:\\.de|\\.com)?(?:\\s*(?:online)?[- ]?shop)?\\s*$`, 'i'),
   /\s*(?:[|–—-]\s*)?(?:jetzt\s+)?(?:(?:günstig|guenstig|bequem|sicher)\s+)?(?:online\s+)?(?:kaufen|bestellen|shoppen)(?:\s*[!.])?\s*$/i,

@@ -4,7 +4,7 @@
  * Wer „Do Not Track“ oder „Global Privacy Control“ nutzt oder die Statistik selbst ausschaltet, wird nicht gezählt.
  */
 const OFF = 'wishtale:no-stats';
-import { shopHost } from './shops.js';
+import { shopHost, awinMerchant } from './shops.js';
 
 export const statsOff = () => {
   try { if (localStorage.getItem(OFF) === '1') return true; } catch { /* ohne Speicher */ }
@@ -34,13 +34,14 @@ export function track(name, { label, path = location.pathname, once = false } = 
 }
 
 /**
- * Klicks auf Partner- und Shop-Links zählen (Dev 111, Ereignis shop_click): nur welcher Shop (amazon, otto, vergleich oder shop),
+ * Klicks auf Partner- und Shop-Links zählen (Dev 111, Ereignis shop_click): nur welcher Shop (amazon, ein Awin-Händler wie otto, vergleich oder shop),
  * ob eigene Ansicht oder Gastansicht und von welcher Stelle (wunsch, ideen, liste, reserviert). Kein Produkt, keine Adresse.
  */
 export const shopLabel = (a, hash = location.hash) => {
   const h = shopHost(a.href); // hinter einem Awin-Deeplink der echte Shop (otto.de statt awin1.com)
   if (!h) return null;
-  const shop = /(^|\.)amazon\.|amzn\./.test(h) ? 'amazon' : /(^|\.)otto\.de$/.test(h) ? 'otto' : /idealo\.|google\./.test(h) ? 'vergleich' : 'shop';
+  const aw = awinMerchant('https://' + h);
+  const shop = /(^|\.)amazon\.|amzn\./.test(h) ? 'amazon' : aw ? aw.shop : /idealo\.|google\./.test(h) ? 'vergleich' : 'shop';
   const ctx = /^#p\//.test(hash) ? 'gast' : 'eigen';
   const place = a.dataset.place || (a.closest('.ideas-zone') ? 'ideen' : a.closest('.sheet') ? 'wunsch' : 'liste');
   return `${shop}.${ctx}.${place}`;
