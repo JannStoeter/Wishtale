@@ -167,7 +167,7 @@ export function fits(wish, title, site = '', brand = '') {
 }
 
 const ASIN = /\/(?:dp|gp\/product)\/([A-Z0-9]{10})(?:[/?]|$)/;
-const AMAZON_TAG = 'jannst-21'; // Partner-Kennung, muss mit src/lib/shops.js übereinstimmen
+const AMAZON_TAG = 'jannst26-2'; // Partner-Kennung, muss mit src/lib/shops.js übereinstimmen
 
 /** Amazon-Produktseiten (mit ASIN) aus einer Antwort der Websuche, ohne doppelte Produkte. */
 /* Die Suchmaschine kürzt lange Amazon-Titel („tonies Hörfigur …“), dann sieht man nicht, welcher Tonie es ist (Jann, 2026-11-25).

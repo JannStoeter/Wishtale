@@ -539,3 +539,10 @@ Einträge nach `docs/log/README.md`, neue Einträge ans Ende.
 - Geprüft: ESLint, Build
 - Datenbank und Dienste: keine
 - Zurücknehmen: Merge-Commit reverten
+
+## 2026-12-02 · 142 · Neue Amazon-Partner-ID jannst26-2
+- Auftrag: Jann im Projekt (altes Partnerkonto geschlossen)
+- Geändert: src/lib/shops.js, api/_lib/imgsearch.js, src/actions.js, datenschutz.html, tests, promo, CLAUDE.md, Dev-Ordner 142, ENTSCHEIDUNGEN.md
+- Geprüft: ESLint, Tests (53), Build
+- Datenbank und Dienste: keine (11 alte Wunsch-Links behalten `jannst-21` in `wishes.link`, `partnerLink()` ersetzt die Kennung beim Anzeigen)
+- Zurücknehmen: Merge-Commit reverten

@@ -840,7 +840,7 @@ document.addEventListener('submit',e=>{
   }
   if(kind==='azsearch'){
     const q=(fd.get('q')||'').trim();S.ui.az.q=q;S.ui.az.searched=true;
-    window.open(q?searchUrl.amazon(q):'https://www.amazon.de/?tag=jannst-21','_blank','noopener');return;
+    window.open(q?searchUrl.amazon(q):'https://www.amazon.de/?tag=jannst26-2','_blank','noopener');return;
   }
   if(kind==='azlink'){azParse(fd.get('text')||'');return}
   if(kind==='azadd'){
