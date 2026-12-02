@@ -546,3 +546,10 @@ Einträge nach `docs/log/README.md`, neue Einträge ans Ende.
 - Geprüft: ESLint, Tests (53), Build
 - Datenbank und Dienste: keine (11 alte Wunsch-Links behalten `jannst-21` in `wishes.link`, `partnerLink()` ersetzt die Kennung beim Anzeigen)
 - Zurücknehmen: Merge-Commit reverten
+
+## 2026-12-02 · 141 · Anmelden und Konto anlegen in der Kopfzeile für Gäste
+- Auftrag: Jann im Projekt („Login und signup muss trotzdem oben rechts bleiben auch beim leichten Einstieg“)
+- Geändert: src/views/shared.js, src/styles/main.css, CLAUDE.md
+- Geprüft: ESLint, Build, Kopfzeile am Handy (390 px, Playwright)
+- Datenbank und Dienste: keine
+- Zurücknehmen: Merge-Commit reverten

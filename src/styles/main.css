@@ -1828,4 +1828,5 @@ body.lp{background:#FFFDFA}
 .savesheet .muted{margin:0 0 16px}
 .save-a{display:grid;gap:10px}
 .save-a .btn{width:100%;justify-content:center}
-.hdrsave{white-space:nowrap}
+.hdrsave,.hdrlogin{white-space:nowrap}
+
