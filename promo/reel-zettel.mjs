@@ -98,7 +98,7 @@ async function capture(base) {
       const b = JSON.parse(r.request().postData() || '{}'), q = String(b.imageQuery || b.amazonQuery || '');
       const w = WISHES.find(x => x.m && (q.includes(x.m.t) || q.includes(x.t)));
       if (b.imageQuery && w) return r.fulfill({ json: { image: { type: 'image/jpeg', data: photo(w.m.photo).toString('base64'), source: w.m.host } } });
-      if (b.amazonQuery && w) return r.fulfill({ json: { amazon: { url: `https://www.amazon.de/s?k=${encodeURIComponent(w.m.t)}&tag=jannst26-2`, title: w.m.t } } });
+      if (b.amazonQuery && w) return r.fulfill({ json: { amazon: { url: `https://www.amazon.de/s?k=${encodeURIComponent(w.m.t)}&tag=jannst26-21`, title: w.m.t } } });
       return r.fulfill({ status: 404, json: { error: 'x' } });
     });
     // Eigener Bildspeicher (simuliert): hochgeladene Bilder merken und wieder ausliefern
