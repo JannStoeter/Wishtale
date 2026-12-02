@@ -129,6 +129,12 @@ export function Modal(){
 /** Wunschliste sichern (141): erscheint beim Teilen und beim Verlassen, solange die Liste noch ohne Konto ist. Google ist ein Klick, E-Mail geht auch. */
 function SaveModal(){
   const why=S.ui.saveWhy||'share',n=(S.me.wishes||[]).filter(w=>w.status==='offen'||w.status==='plan').length;
+  if(why==='failed')return `<div class="scrim" data-act="closebg"><div class="sheet narrow savesheet" role="dialog" aria-modal="true" aria-labelledby="mt">
+   <h2 id="mt">Deine Liste ist noch nicht gesichert</h2>
+   <p class="muted">Das Sichern hat gerade nicht geklappt, aber ${n===1?'dein Wunsch ist':'deine Wünsche sind'} noch da. Versuch es einfach noch einmal, mit Google oder mit deiner E-Mail.</p>
+   <div class="save-a">${S.ui.google?`<button type="button" class="btn gbtn" data-act="google" data-v="up">${GLOGO}<span>Mit Google sichern</span></button><a class="btn sec" href="#registrieren" data-act="savemail">Mit E-Mail sichern</a>`:`<a class="btn pri" href="#registrieren" data-act="savemail">Konto anlegen</a>`}
+    <button type="button" class="btn ghost" data-act="close">Später</button></div>
+  </div></div>`;
   const h=why==='share'?'Sichere deine Wunschliste, dann bekommst du deinen Link':why==='exit'?'Bevor du gehst, sichere deine Wunschliste':'Sichere deine Wunschliste';
   const p=why==='share'?'Mit einem Konto bleibt alles, was du eingetragen hast, und du kannst die Liste mit allen teilen, die dir etwas schenken möchten.'
    :`Bisher ${n===1?'liegt dein Wunsch':n?`liegen deine ${n} Wünsche`:'liegt deine Liste'} nur in diesem Browser. Mit einem Konto findest du alles auf jedem Gerät wieder.`;
