@@ -42,8 +42,8 @@ async function captureGuest(base) {
       about: 'Ich koche gern für Freunde, bin am Wochenende in den Bergen unterwegs und lese abends gern ein gutes Buch.',
       interests: ['Kochen', 'Wandern', 'Lesen'], cats: [], brands: ['Le Creuset', 'Patagonia'], tries: ['Töpferkurs'], nogos: ['Duftkerzen'], alts: [], style: [], social: {},
       wishes: [
-        W('00000000-0000-0000-0000-0000000000b1', 'Le Creuset Signature Bräter rund, 24 cm', 3, { price: 259, category: 'kochen', img_url: STORE + 'pot.jpg', link: 'https://www.amazon.de/s?k=Le+Creuset+Signature+Br%C3%A4ter&tag=jannst-21' }),
-        W('00000000-0000-0000-0000-0000000000b2', 'Sony WH-1000XM5 Kabellose Kopfhörer', 3, { price: 299, category: 'technik', img_url: STORE + 'headphones.jpg', link: 'https://www.amazon.de/s?k=Sony+WH-1000XM5&tag=jannst-21' }),
+        W('00000000-0000-0000-0000-0000000000b1', 'Le Creuset Signature Bräter rund, 24 cm', 3, { price: 259, category: 'kochen', img_url: STORE + 'pot.jpg', link: 'https://www.amazon.de/s?k=Le+Creuset+Signature+Br%C3%A4ter&tag=jannst26-2' }),
+        W('00000000-0000-0000-0000-0000000000b2', 'Sony WH-1000XM5 Kabellose Kopfhörer', 3, { price: 299, category: 'technik', img_url: STORE + 'headphones.jpg', link: 'https://www.amazon.de/s?k=Sony+WH-1000XM5&tag=jannst26-2' }),
         W('00000000-0000-0000-0000-0000000000b3', 'Ein Buch zum Schmökern', 2, { category: 'buecher' }),
         W('00000000-0000-0000-0000-0000000000b4', 'Wanderstöcke', 2, { category: 'outdoor' }),
         W('00000000-0000-0000-0000-0000000000b5', 'Eine schöne Thermoskanne', 2, { category: 'outdoor' }),

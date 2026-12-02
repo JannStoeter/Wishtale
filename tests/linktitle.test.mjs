@@ -20,7 +20,7 @@ test('titleForLink: nur Treffer mit derselben Produktnummer zählen', async () =
     { url: 'https://www.amazon.de/LEGO-Bauplatte/dp/B000000001', title: 'Falsches Produkt' },
     { url: 'https://www.amazon.de/LEGO-10460-Kleinkinder-Ausstellen-Geburtstag/dp/B0BXQK2M5T', title: 'LEGO DUPLO Classic Bauplatte in Grün 10460 Spielzeug ab 1 Jahr für ...', thumbnail: { original: 'https://m.media-amazon.com/x.jpg' } },
   ] } } : null);
-  const r = await titleForLink('https://www.amazon.de/dp/B0BXQK2M5T?tag=jannst-21', { fetchJson });
+  const r = await titleForLink('https://www.amazon.de/dp/B0BXQK2M5T?tag=jannst26-2', { fetchJson });
   assert.equal(r.title, 'LEGO DUPLO Classic Bauplatte in Grün 10460');
   assert.equal(r.imageUrl, 'https://m.media-amazon.com/x.jpg'); // Bild vom Bildserver von Amazon (Entscheidung Jann, 2026-11-26)
   const none = await titleForLink('https://www.amazon.de/dp/B0BXQK2M5T', { fetchJson: async () => ({ web: { results: [{ url: 'https://www.amazon.de/x/dp/B000000001', title: 'Anderes' }] } }) });

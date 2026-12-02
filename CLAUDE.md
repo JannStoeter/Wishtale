@@ -19,7 +19,7 @@
 ## Technik in Kürze
 - Vite, Vanilla-JS-Module. Landingpage `index.html`, App unter `/app/`, Gast-Ansicht `#p/<handle>`.
 - Daten: Supabase (Migrationen in `supabase/migrations/`), Demo-Modus mit localStorage.
-- Amazon-Partner-ID `jannst-21` in `src/lib/shops.js`, immer mit Hinweis „Anzeige“.
+- Amazon-Partner-ID `jannst26-2` in `src/lib/shops.js`, immer mit Hinweis „Anzeige“.
 - Instagram-Material wird mit `npm run promo` erzeugt (`promo/`).
 - Texte der Landingpage sind über `data-edit`-Schlüssel in der Datenbank überschreibbar (`src/cms/`). Neue Texte in `index.html` bekommen einen eigenen Schlüssel, bestehende Schlüssel nicht umbenennen oder umsortieren, sonst passen gespeicherte Änderungen nicht mehr.
 - Rechtsseiten (`impressum.html`, `datenschutz.html`, `barrierefreiheit.html`) beziehen Name, Anschrift und Aufsichtsbehörde aus `legal.config.mjs`. Leere Pflichtfelder erscheinen gelb markiert und der Build warnt. Änderungen an Datenverarbeitung (neue Dienste, Cookies, Tracking, Partner) gehören in `datenschutz.html`.

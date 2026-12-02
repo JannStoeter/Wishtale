@@ -127,6 +127,7 @@ Stand: 2026-11-26
 | 140 | Instagram: 1000 Follower |  **Jann im Projekt:** „Wir brauche mind 1000 follower. Arbeite daran bitte“. „Folge Wishtale auf Instagram“ in Fußzeilen, Gastansicht und Menü, Klicks als `cta` `instagram:<stelle>`. Teil 2 (Jann): Story-Bild im Menü und Gewinnspiel mit Studio-Folien und Teilnahmebedingungen unter /gewinnspiel. | ja |
 | 009 | Listen für besondere Anlässe | **Jann im Projekt:** Option A als eigene Funktion, aber im Menü statt im Fokus; Wünsche werden nicht getaggt, die eigene Liste bleibt der Kern. | ja, `5348918` (Migration 0032 eingespielt) |
 | 116 | Wünsche aus anderen Shops | **Jann im Projekt-Thread: Option A bauen und das Menü aufräumen.** Kurzbefehl am iPhone, Lesezeichen-Knopf am Rechner, neues Fenster „Aus jedem Shop speichern“, Menü neu gruppiert. Nachtrag: Hinweis am Computer und Chrome-Erweiterung (`extension/`), Store-Konto offen. Store-App offen. | ja, `cbaabc4` |
+| 142 | Neue Amazon-Partner-ID | **Jann im Projekt:** altes Partnerkonto geschlossen, überall `jannst26-2` statt `jannst-21`. | ja |
 
 ## Offen (noch kein Urteil)
 Alle offenen Punkte des Projekts liegen als Ordner in `docs/tribunal/`. Jann entscheidet auf der Entwickler-Seite, ob er dazu Meinungen möchte.
