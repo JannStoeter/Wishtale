@@ -540,6 +540,13 @@ Einträge nach `docs/log/README.md`, neue Einträge ans Ende.
 - Datenbank und Dienste: keine
 - Zurücknehmen: Merge-Commit reverten
 
+## 2026-12-02 · 143 · Nachtrag 2: Shop im Wunschtext
+- Auftrag: Jann im Projekt („In der Suche klappt es aber nicht in dem Wunsch eingeben“)
+- Geändert: api/_lib/imgsearch.js (`shopInText`, `shopHit`), api/_lib/match.js (`matchFor` fragt zuerst den genannten Shop), src/actions.js (`applyCand` übernimmt den Link), tests, CLAUDE.md, Dev 143
+- Geprüft: ESLint, Tests (57), Build
+- Datenbank und Dienste: ein Brave-Aufruf, nur wenn der Wunsch einen Shop nennt (statt des KI-Aufrufs)
+- Zurücknehmen: Merge-Commit reverten
+
 ## 2026-12-02 · 143 · Nachtrag: Fotos und Partner-Treffer in der Wunschsuche
 - Auftrag: Jann im Projekt („Noch sucht er nur Amazon aber keine Fotos“, Screenshot)
 - Geändert: api/_lib/imgsearch.js (`searchOtto`: Otto-Suche wie vorher, zweite Suche für Vertbaudet und Spielemax, Bildersuche für Treffer ohne Bild, Log `suche-shops`), tests, CLAUDE.md, Dev 143

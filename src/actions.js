@@ -194,7 +194,7 @@ function previewWish(title){
     if(S.ui.wr?.seq!==seq)return;
     if(m&&m.c&&sel&&!sel.dataset.touched)sel.value=m.c;
     if(!m||!m.ok){setRec({st:'unsure',t,seq});return}
-    const web=m.src==='web',cand={t:m.t,q:m.q,price:m.price,est:!web,src:web?'web':'match',host:m.host||''};showCand(cand,t);S.ui.wr.seq=seq;candImage(cand,m.img||undefined);
+    const web=m.src==='web',cand={t:m.t,q:m.q,price:m.price,est:!web,src:web?'web':'match',host:m.host||'',url:m.url||''};showCand(cand,t);S.ui.wr.seq=seq;candImage(cand,m.img||undefined);
     prefetchImage({t,link:(f.elements.link?.value||'').trim(),kind:'produkt',status:'offen'}); // Bild schon jetzt suchen, beim Speichern ist es dann meist da
   }).catch(()=>{if(S.ui.wr?.seq===seq)setRec({st:'unsure',t,seq,err:true})});
 }
@@ -240,6 +240,7 @@ function applyCand(cand){
   f.elements.t.value=cand.t.slice(0,160);f.elements.t.classList.remove('attn');
   if(cand.price&&f.elements.price)f.elements.price.value=String(cand.price).replace('.',',');
   if(cand.img&&!(S.ui.wishImg&&!S.ui.wishImg.remove&&S.ui.wishImg.manual))showWishImg({...cand.img});
+  if(cand.url&&f.elements.link&&!f.elements.link.value.trim()){f.elements.link.value=cand.url;f.dataset.read=(f.dataset.read||'')+'\n'+cand.url;f.querySelector('.wl-row')?.removeAttribute('hidden')} // Treffer aus einem genannten Shop (Dev 143): Link mit übernehmen, nicht noch einmal lesen
 }
 /** „Das habe ich schon“ aus dem Profil: als erledigter Wunsch speichern, nie auf der Wunschliste (Dev 101). */
 function addOwned(t){

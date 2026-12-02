@@ -421,6 +421,28 @@ export async function searchOtto(q, { fetchJson, read = inspect, load = fetchIma
   return out;
 }
 
+/**
+ * Shop im Wunschtext (Dev 143, Jann: „Zauber Maltafel vertbaudet“ im Feld „Eingeben“): Nennt der Wunsch Otto, Vertbaudet oder
+ * Spielemax, sucht Wishtale genau in diesem Shop und liefert den besten Treffer mit Name, Preis, Bildadresse und Link.
+ * Der Link wird beim Anzeigen zum Awin-Partnerlink. Ohne Treffer null, dann läuft die normale Erkennung.
+ */
+const SHOP_WORD = /\b(otto|vertbaudet|spielemax)(?:\.de)?\b/i;
+export const shopInText = t => { const m = SHOP_WORD.exec(String(t || '')); return m ? { site: m[1].toLowerCase() + '.de', rest: String(t).replace(SHOP_WORD, ' ').replace(/\b(bei|von|im|aus)\s*$/i, '').replace(/\s+/g, ' ').trim() } : null; };
+export async function shopHit(text, { fetchJson, read = inspect } = {}) {
+  const s = shopInText(text);
+  if (!s || clean(s.rest).length < 3 || (!process.env.BRAVE_SEARCH_API_KEY && !fetchJson)) return null;
+  const q = clean(s.rest);
+  const json = await braveWeb(`site:${s.site} ${q}`, 20, fetchJson);
+  if (!json) return null;
+  const cands = shopCands(json, q, s.site !== 'otto.de').filter(c => c.host === s.site).slice(0, 3);
+  const within = (p, ms) => Promise.race([Promise.resolve(p).catch(() => null), new Promise(r => setTimeout(() => r(null), ms))]);
+  const pages = await Promise.all(cands.map(c => within(read(c.url), 6500).then(p => ({ c, p }))));
+  const best = pages.find(x => x.p && x.p.title) || pages.find(x => x.c.thumb) || null;
+  if (!best) return null;
+  const { c, p } = best;
+  return { t: cleanShopTitle((p && p.title) || c.title).slice(0, 120), price: p ? eur(p) : null, img: (p && p.imageUrl) || c.thumb || null, url: c.url, host: c.host, q };
+}
+
 /*
  * Name zu einem Link, den wir nicht lesen können (Jann, 2026-11-26: „Wunsch von amazon.de“ war ein Buch, „LEGO 10460 Kleinkinder
  * Ausstellen Geburtstag“ war die DUPLO-Bauplatte). Amazon lesen wir nicht, und manche Shops (Thalia) sperren das Lesen. Die Suchmaschine

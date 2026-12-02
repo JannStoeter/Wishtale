@@ -87,3 +87,21 @@ test('Wunschsuche: Treffer ohne Bild bekommen ein Foto aus der Bildersuche', asy
   assert.equal(r[0].host, 'otto.de');
   assert.equal(r[0].image.source, 'shop.example');
 });
+
+test('Eingeben: Shop im Wunschtext sucht genau dort und liefert Link, Preis und Bild (Dev 143)', async () => {
+  const { shopHit, shopInText } = await import('../api/_lib/imgsearch.js');
+  assert.deepEqual(shopInText('Zauber Maltafel vertbaudet'), { site: 'vertbaudet.de', rest: 'Zauber Maltafel' });
+  assert.equal(shopInText('Zauber Maltafel bei Spielemax').rest, 'Zauber Maltafel');
+  assert.equal(shopInText('Zauber Maltafel'), null);
+  const asked = [];
+  const fetchJson = async q => { asked.push(q); return { web: { results: [
+    { url: 'https://www.vertbaudet.de/zaubertafel-maltafel-kinder.htm?ProductId=1', title: 'Zauber Maltafel für Kinder' },
+  ] } }; };
+  const read = async () => ({ title: 'Magnetische Zauber Maltafel', price: 19.99, currency: 'EUR', imageUrl: 'https://img.vertbaudet.de/a.jpg' });
+  const r = await shopHit('Zauber Maltafel vertbaudet', { fetchJson, read });
+  assert.equal(asked[0], 'site:vertbaudet.de Zauber Maltafel');
+  assert.equal(r.host, 'vertbaudet.de');
+  assert.equal(r.url, 'https://www.vertbaudet.de/zaubertafel-maltafel-kinder.htm?ProductId=1');
+  assert.equal(r.price, 19.99);
+  assert.equal(r.img, 'https://img.vertbaudet.de/a.jpg');
+});
