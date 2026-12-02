@@ -540,6 +540,13 @@ Einträge nach `docs/log/README.md`, neue Einträge ans Ende.
 - Datenbank und Dienste: keine
 - Zurücknehmen: Merge-Commit reverten
 
+## 2026-12-02 · 143 · Nachtrag: Fotos und Partner-Treffer in der Wunschsuche
+- Auftrag: Jann im Projekt („Noch sucht er nur Amazon aber keine Fotos“, Screenshot)
+- Geändert: api/_lib/imgsearch.js (`searchOtto`: Otto-Suche wie vorher, zweite Suche für Vertbaudet und Spielemax, Bildersuche für Treffer ohne Bild, Log `suche-shops`), tests, CLAUDE.md, Dev 143
+- Geprüft: ESLint, Tests, Build
+- Datenbank und Dienste: ein Brave-Aufruf mehr je Suche, bei fehlenden Bildern bis zu vier Bildsuchen (wie Amazon-Suche)
+- Zurücknehmen: Merge-Commit reverten
+
 ## 2026-12-02 · 143 · Vertbaudet und Spielemax über Awin
 - Auftrag: Jann im Projekt (Awin-Zusage für beide Shops, „kein extra Button“)
 - Geändert: src/lib/shops.js, src/lib/track.js, src/lib/linkname.js, src/admin/products.js, api/_lib/imgsearch.js, datenschutz.html, tests, CLAUDE.md, Dev-Ordner 143, ENTSCHEIDUNGEN.md

@@ -375,10 +375,10 @@ export async function pictures(items, q, { images = braveImages, load = fetchIma
 /**
  * Otto: Produktseiten aus der Websuche, gelesen wie bei „Link lesen“ (Name, Preis, Bild der Seite). Klappt das Lesen nicht, bleibt der
  * Treffer mit Titel und dem Vorschaubild der Suchmaschine. Bilder lädt unser Server, der Link wird beim Anzeigen zum Awin-Partnerlink.
- * Mit `partners` (Wunschsuche, Dev 143, Jann: „nur dass wir es bei der Suche berücksichtigen, kein extra Button“) fragt dieselbe Websuche
- * auch Vertbaudet und Spielemax (Awin-Händler), ohne zusätzlichen Suchaufruf. Treffer dieser Shops zählen nur, wenn ihre Seite gelesen
- * werden konnte und ein Produkt mit Bild zeigt, höchstens zwei je Suche. Liefert die kombinierte Suche nichts, fragt Wishtale wie
- * bisher nur Otto (Suchoperatoren sind bei Brave noch experimentell).
+ * Mit `partners` (Wunschsuche, Dev 143, Jann: „nur dass wir es bei der Suche berücksichtigen, kein extra Button“) fragt Wishtale
+ * parallel zur Otto-Suche auch Vertbaudet und Spielemax (Awin-Händler) in einer zweiten Websuche, höchstens zwei Treffer je Suche.
+ * Die Otto-Suche selbst bleibt genau wie vorher (die kombinierte Suche mit OR brachte am 02.12. nur Otto-Treffer ohne Bild).
+ * Treffer ohne Bild bekommen wie in der Amazon-Suche ein Bild aus der Bildersuche (`pictures()`), solange die Zeit reicht.
  */
 const PARTNER_SITES = ['vertbaudet.de', 'spielemax.de'];
 const isOtto = h => /(^|\.)otto\.de$/i.test(h);
@@ -398,26 +398,27 @@ function shopCands(json, q, partners) {
     if (!site || u.protocol !== 'https:' || u.pathname.length < 2 || NOT_PRODUCT.test(u.pathname)) return null;
     const id = site + u.pathname.replace(/\/$/, '');
     if (seen.has(id)) return null; seen.add(id);
-    return { url: u.href, host: site, partner: true, title: cleanShopTitle(String(r.title || '')), thumb: '' };
+    return { url: u.href, host: site, partner: true, title: cleanShopTitle(String(r.title || '')), thumb: r?.thumbnail?.src || r?.thumbnail?.original || '' };
   }).filter(c => c && c.title && relevant(q, c.title));
 }
-export async function searchOtto(q, { fetchJson, read = inspect, load = fetchImage, max = 6, maxBytes = 600000, partners = false } = {}) {
-  let json = await braveWeb(partners ? `${q} site:otto.de OR ${PARTNER_SITES.map(d => 'site:' + d).join(' OR ')}` : 'site:otto.de ' + q, 20, fetchJson);
-  let cands = json ? shopCands(json, q, partners) : [];
-  if (partners && !cands.length) { json = await braveWeb('site:otto.de ' + q, 20, fetchJson); cands = json ? shopCands(json, q, false) : []; }
-  if (!json) return null;
-  const others = cands.filter(c => c.partner).slice(0, 2), otto = cands.filter(c => !c.partner);
-  cands = [...otto.slice(0, Math.max(max - others.length, Math.min(max, 4))), ...others].slice(0, max);
-  const within = (p, ms) => Promise.race([p.catch(() => null), new Promise(r => setTimeout(() => r(null), ms))]);
-  const out = await Promise.all(cands.map(async c => {
+export async function searchOtto(q, { fetchJson, read = inspect, load = fetchImage, max = 6, maxBytes = 600000, partners = false, images = fetchJson ? async () => null : braveImages } = {}) {
+  const sites = PARTNER_SITES.map(d => 'site:' + d).join(' OR ');
+  const [json, pjson] = await Promise.all([braveWeb('site:otto.de ' + q, 20, fetchJson), partners ? braveWeb(`${q} ${sites}`, 20, fetchJson) : null]);
+  if (!json && !pjson) return null;
+  const otto = json ? shopCands(json, q, false) : [];
+  const others = pjson ? shopCands(pjson, q, true).filter(c => c.partner).slice(0, 2) : [];
+  if (partners) console.log('suche-shops', JSON.stringify({ otto: otto.length, partner: others.map(c => c.host) }));
+  const cands = [...otto.slice(0, Math.max(max - others.length, Math.min(max, 4))), ...others].slice(0, max);
+  const within = (p, ms) => Promise.race([Promise.resolve(p).catch(() => null), new Promise(r => setTimeout(() => r(null), ms))]);
+  const out = (await Promise.all(cands.map(async c => {
     const p = await within(read(c.url), 6500);
-    if (c.partner && !(p && p.title && p.imageUrl)) return null; // Kategorie- oder Ratgeberseiten fallen so heraus
+    if (c.partner && !(p && p.title) && !c.thumb) return null; // Kategorie- oder Ratgeberseiten ohne Produktangaben fallen heraus
     const img = (p && p.imageUrl) || c.thumb;
     const image = img ? await within(load(img), 5000) : null;
-    if (c.partner && !(image && image.data.length <= maxBytes)) return null;
     return { t: cleanShopTitle((p && p.title) || c.title).slice(0, 160), price: p ? eur(p) : null, url: c.url, host: c.host, image: image && image.data.length <= maxBytes ? image : null };
-  }));
-  return out.filter(Boolean);
+  }))).filter(Boolean);
+  if (partners && out.some(x => !x.image)) await within(pictures(out.filter(x => !x.image), q, { images, load }), 6000); // Fotos für Treffer ohne Bild
+  return out;
 }
 
 /*

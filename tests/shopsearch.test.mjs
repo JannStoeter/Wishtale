@@ -58,10 +58,11 @@ test('Amazon: Bilder aus der Bildersuche, ohne Amazon, nur zum passenden Treffer
   assert.ok(asked.includes('tonies Weihnachten mit Bibi und Tina'));
 });
 
-test('Wunschsuche: Vertbaudet und Spielemax in derselben Suche, nur gelesene Produktseiten, höchstens zwei (Dev 143)', async () => {
+test('Wunschsuche: Otto wie bisher, Vertbaudet und Spielemax in einer zweiten Suche, höchstens zwei (Dev 143)', async () => {
   const asked = [];
-  const fetchJson = async q => { asked.push(q); return { web: { results: [
+  const fetchJson = async q => { asked.push(q); return q.startsWith('site:otto.de') ? { web: { results: [
     { url: 'https://www.otto.de/p/holzeisenbahn-set-S0A/', title: 'Holzeisenbahn Set | OTTO' },
+  ] } } : { web: { results: [
     { url: 'https://www.spielemax.de/holzeisenbahn-set-123.html', title: 'Holzeisenbahn Set bei Spielemax' },
     { url: 'https://www.vertbaudet.de/ratgeber/holzeisenbahn', title: 'Holzeisenbahn Ratgeber' },
     { url: 'https://www.vertbaudet.de/holzeisenbahn-set-kinder.htm', title: 'Holzeisenbahn Set' },
@@ -70,17 +71,19 @@ test('Wunschsuche: Vertbaudet und Spielemax in derselben Suche, nur gelesene Pro
   const read = async url => (url.includes('vertbaudet') ? null : { title: 'Holzeisenbahn Set', price: 39.99, currency: 'EUR', imageUrl: 'https://img.example/a.jpg' });
   const load = async u => ({ type: 'image/jpeg', data: 'x'.repeat(10), source: u });
   const r = await searchOtto('Holzeisenbahn Set', { read, load, fetchJson, partners: true });
-  assert.equal(asked.length, 1);
-  assert.match(asked[0], /site:otto\.de OR site:vertbaudet\.de OR site:spielemax\.de/);
+  assert.equal(asked.length, 2);
+  assert.equal(asked[0], 'site:otto.de Holzeisenbahn Set');
+  assert.equal(asked[1], 'Holzeisenbahn Set site:vertbaudet.de OR site:spielemax.de');
   assert.deepEqual(r.map(x => x.host), ['otto.de', 'spielemax.de']);
   assert.equal(r[1].url, 'https://www.spielemax.de/holzeisenbahn-set-123.html');
 });
 
-test('Wunschsuche: liefert die kombinierte Suche nichts, fragt Wishtale nur Otto', async () => {
-  const asked = [];
-  const fetchJson = async q => { asked.push(q); return q.startsWith('site:otto.de') ? { web: { results: [{ url: 'https://www.otto.de/p/teddy-S0C/', title: 'Teddy Bär | OTTO' }] } } : { web: { results: [] } }; };
-  const r = await searchOtto('Teddy Bär', { read: async () => null, load: async () => null, fetchJson, partners: true });
-  assert.equal(asked.length, 2);
+test('Wunschsuche: Treffer ohne Bild bekommen ein Foto aus der Bildersuche', async () => {
+  const fetchJson = async q => (q.startsWith('site:otto.de') ? { web: { results: [{ url: 'https://www.otto.de/p/favson-zaubertafel-S0C/', title: 'Favson Zaubertafel Magnetische Maltafel | OTTO' }] } } : { web: { results: [] } });
+  const images = async () => ({ results: [{ title: 'Favson Zaubertafel Magnetische Maltafel', url: 'https://shop.example/z', properties: { url: 'https://shop.example/z.jpg' }, meta_url: { hostname: 'shop.example' } }] });
+  const load = async u => ({ type: 'image/jpeg', data: 'x'.repeat(10), source: u });
+  const r = await searchOtto('Zauber Maltafel', { read: async () => null, load, fetchJson, images, partners: true });
   assert.equal(r.length, 1);
   assert.equal(r[0].host, 'otto.de');
+  assert.equal(r[0].image.source, 'shop.example');
 });
