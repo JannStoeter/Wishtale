@@ -41,9 +41,10 @@ export const PreviewBanner=()=>`<div class="banner green" style="margin-top:12px
 export const GLOGO='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>';
 /** Wunschliste ohne Konto (137): ein ruhiger Hinweis über der Liste, sichern geht mit Google in einem Klick oder per E-Mail. */
 function SaveHint(n){
-  return `<section class="savehint" aria-labelledby="sh-h"><div class="sh-txt"><h2 id="sh-h">${n===1?'Dein erster Wunsch steht':'Deine Wunschliste wächst'}</h2>
-   <p>${ghost()?'Bisher liegt deine Wunschliste nur in diesem Browser. Mit einem Konto bleibt sie sicher, und du kannst sie teilen.':'Bisher liegt deine Wunschliste nur in diesem Browser. Mit einem Konto ist sie sicher, du kannst sie teilen, und Wishtale findet Bild, Preis und passende Ideen zu deinen Wünschen.'}</p></div>
-   <div class="sh-acts">${S.ui.google?`<button type="button" class="btn gbtn" data-act="google" data-v="up">${GLOGO}<span>Mit Google sichern</span></button><a class="btn sec" href="#registrieren">Mit E-Mail</a>`:`<a class="btn pri" href="#registrieren">Konto anlegen</a>`}</div></section>`;
+  const what=n===1?'Dein Wunsch liegt':`Deine ${n} Wünsche liegen`;
+  return `<section class="savehint" aria-labelledby="sh-h"><div class="sh-txt"><h2 id="sh-h">${ic('lock','sm')}<span>Deine Liste ist noch nicht gesichert</span></h2>
+   <p>${what} bisher nur auf diesem Gerät. ${S.ui.google?'Mit Google sicherst du sie mit einem Klick':'Mit einem Konto sicherst du sie'}, dann findest du sie überall wieder und kannst sie teilen.</p></div>
+   <div class="sh-acts">${S.ui.google?`<button type="button" class="btn gbtn" data-act="google" data-v="up">${GLOGO}<span>Mit Google sichern</span></button><a class="linkbtn sh-mail" href="#registrieren" data-act="savemail">Lieber mit E-Mail</a>`:`<a class="btn pri" href="#registrieren" data-act="savemail">Konto anlegen</a>`}</div></section>`;
 }
 /* Das Band „Jetzt neu“ bleibt nur, bis man es benutzt oder wegklickt (103). Hochladen gibt es danach weiter im Wunschdialog und im Menü. */
 const NB='wishtale:newbar-done';

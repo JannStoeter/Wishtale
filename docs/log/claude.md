@@ -581,3 +581,10 @@ Einträge nach `docs/log/README.md`, neue Einträge ans Ende.
 - Geprüft: ESLint, Tests, Build
 - Datenbank und Dienste: keine
 - Zurücknehmen: Merge-Commit reverten
+
+## 2026-12-03 · 144 · Gast-Hinweis „noch nicht gesichert“
+- Auftrag: Jann im Projekt („wie gut weisen wir den Nutzer schon darauf hin, dass er kein Konto hat wenn er direkt reingeht?“)
+- Geändert: src/views/wishes.js (`SaveHint`), src/actions.js (Meldung nach dem ersten Wunsch), src/main.js (`ghost_save:back`), src/styles/main.css, CLAUDE.md, Dev 144
+- Geprüft: ESLint, Build, erster Wunsch ohne Konto am Handy (Playwright, Supabase blockiert, Google-Einstellung simuliert)
+- Datenbank und Dienste: Eintrag 144 in tribunal_verdicts
+- Zurücknehmen: Merge-Commit reverten

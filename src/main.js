@@ -94,6 +94,7 @@ async function boot(){
     track('step',{label:'ghost_save:exists',path:'/app/'});
     await signInGoogle();return;
   }
+  if(session&&linked&&!fromLink&&isGhost(session.user))track('step',{label:'ghost_save:back',path:'/app/'}); // von Google ohne Ergebnis zurück (Zurück-Taste): nur zählen
   if(session){
     await enter(session.user);
     await migrateGiven().catch(()=>0);await loadGiven().catch(()=>{});
