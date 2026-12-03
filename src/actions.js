@@ -927,6 +927,7 @@ document.addEventListener('submit',e=>{
       }
       if(!S.auth.user&&S.ui.acct==='draft')track('step',{label:'draft_wish',once:true,path:'/app/'}); // Funnel: erster Wunsch ohne Konto (138)
       else if(ghost())track('step',{label:'ghost_wish',once:true,path:'/app/'}); // Funnel: erster Wunsch im Gastkonto (141)
+      if(unsaved()&&!S.me.wishes.some(x=>x.status==='offen'||x.status==='plan'))setTimeout(()=>toast('Gespeichert, vorerst nur auf diesem Gerät.',{label:'Sichern',run:()=>A.saveopen({dataset:{v:'toast'}})}),400); // erster Wunsch ohne Konto: ehrlich sagen, wo er liegt
       setTimeout(()=>window.dispatchEvent(new Event('wishtale:wishadded')),0);
       S.me.wishes.unshift(W({noSuggest,t,c,kind:k,prio:+fd.get('prio'),link,price:parsePrice(fd.get('price')),occ:fd.getAll('occ'),budget:+fd.get('budget')||null,note:(fd.get('note')||'').trim(),vis:plan?'privat':fd.get('vis'),status:plan?'plan':'offen',a:k==='erlebnis'?'ticket':cat(c).a,tone:cat(c).t,img,imgSrc:imgSrc||''}));
       if(!f.elements.c?.dataset.touched){const nw=S.me.wishes[0];setTimeout(()=>smartCats([nw],()=>{if(!S.ui.modal)render()}),300)} // nur wenn niemand die Kategorie selbst gewählt hat (100)
