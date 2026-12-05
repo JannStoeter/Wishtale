@@ -588,3 +588,10 @@ Einträge nach `docs/log/README.md`, neue Einträge ans Ende.
 - Geprüft: ESLint, Build, erster Wunsch ohne Konto am Handy (Playwright, Supabase blockiert, Google-Einstellung simuliert)
 - Datenbank und Dienste: Eintrag 144 in tribunal_verdicts
 - Zurücknehmen: Merge-Commit reverten
+
+## 2026-12-05 · 145 · E-Mail vor der Wunschliste
+- Auftrag: Jann im Projekt („wenn man auf Wunsch hinzufügen klickt kommt „Email Adresse eingeben damit nichts verloren geht““, dann „Bau sie direkt ab Wunschliste anlegen“, Pflicht)
+- Geändert: src/lib/contact.js (neu), src/views/modals.js (`ContactModal`), src/render.js, src/actions.js, src/main.js, src/admin/usage.js, src/styles/main.css, datenschutz.html (Abschnitt 3), Migration 0035, CLAUDE.md, Dev 145
+- Geprüft: ESLint, Build, Ablauf am Handy (Playwright, Supabase simuliert: falsche Adresse, richtige Adresse, Speichern in user_metadata.contact)
+- Datenbank und Dienste: Migration 0035 (nur Lese-Funktion für Admins), noch nicht eingespielt
+- Zurücknehmen: Merge-Commit reverten, `drop function public.admin_guest_contacts(int);`

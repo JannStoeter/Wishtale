@@ -32,6 +32,7 @@ import { fetchPublic, scheduleSync } from './lib/remote.js';
 import { loadPinterest, pinConsent } from './lib/social.js';
 import { Modal } from './views/modals.js';
 import { track } from './lib/track.js';
+import { needContact } from './lib/contact.js';
 
 export const VIEWS={plan:Plan,start:Start,profil:Profil,wuensche:Wuensche,historie:Historie,entdecken:Entdecken,geschmack:Geschmack,mitverwalten:Mitverwalten,gast:Gast,login:Login,recovery:Recovery,einladung:Einladung};
 const DEFAULT_VIEW='wuensche';
@@ -52,6 +53,7 @@ function afterRender(){
 }
 export function render(top){
   const y=window.scrollY,v=S.ui.view;
+  if(needContact()&&!S.ui.modal)S.ui.modal='kontakt'; // E-Mail vor der Wunschliste (145): hält Hintergrund-Neuzeichnen fern, solange das Fenster offen ist
   // Scrollposition im Fenster merken: gleiches Fenster bleibt, wo es war, ein neues beginnt ganz oben.
   const oldSheet=document.querySelector('.sheet');
   const sheetY=oldSheet?oldSheet.scrollTop:0;
@@ -107,6 +109,7 @@ export function render(top){
   if(sheet)sheet.scrollTop=(modalKey&&modalKey===lastModalKey)?sheetY:0;
   lastModalKey=modalKey;
   afterRender();
+  if(needContact()){track('step',{label:'contact_view',once:true,path:'/app/'});const ce=document.getElementById('ce');if(ce&&!S.ui.contact?.busy&&document.activeElement!==ce)setTimeout(()=>ce.focus({preventScroll:true}),30)}
   saveState();
   scheduleSync();
 }

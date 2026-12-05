@@ -16,6 +16,7 @@ import { loadPromo } from './lib/promo.js';
 import { initPwa, takeShare, pendingShare, standalone } from './lib/pwa.js';
 import { track, setStatsOff, watchShopClicks, watchIgClicks } from './lib/track.js';
 import { loadGiven, migrateGiven } from './lib/given.js';
+import { syncContact } from './lib/contact.js';
 
 initPwa();
 const savedMsg=n=>`Geschafft, ${n===1?'dein Wunsch ist':`deine ${n} Wünsche sind`} jetzt in deinem Konto gespeichert und bereit zum Teilen.`;
@@ -96,7 +97,7 @@ async function boot(){
   }
   if(session&&linked&&!fromLink&&isGhost(session.user))track('step',{label:'ghost_save:back',path:'/app/'}); // von Google ohne Ergebnis zurück (Zurück-Taste): nur zählen
   if(session){
-    await enter(session.user);
+    await enter(session.user);syncContact();
     await migrateGiven().catch(()=>0);await loadGiven().catch(()=>{});
     const saved=fromLink&&!isGhost(session.user)&&(linked||/type=email_change/.test(location.hash)||S.accounts.me?.name==='Ich');
     if(saved){nameAfterSave(session.user);track('step',{label:'ghost_saved:'+(viaOAuth(session.user)?'google':'email'),path:'/app/'})}
