@@ -1,7 +1,7 @@
 ---
 titel: E-Mail-Adresse abfragen, bevor die Wunschliste beginnt
 art: aufgabe
-status: in-arbeit
+status: umgesetzt
 erstellt: 2026-12-05
 von: jann
 ---

@@ -130,7 +130,7 @@ Stand: 2026-11-26
 | 142 | Neue Amazon-Partner-ID | **Jann im Projekt:** altes Partnerkonto geschlossen, überall `jannst26-21` statt `jannst-21`. | ja |
 | 143 | Vertbaudet und Spielemax über Awin | **Jann im Projekt:** bei Awin angenommen, „nur bei der Suche berücksichtigen, kein extra Button“. Awin-Deeplinks (11730, 118573), Wunschsuche fragt beide Shops mit. | ja |
 | 144 | Gast-Hinweis „noch nicht gesichert“ | **Jann im Projekt:** Gäste ohne Konto legen Wünsche an, sichern aber nie. Hinweis über der Liste ehrlich formuliert (nur auf diesem Gerät, mit Google ein Klick), Meldung nach dem ersten Wunsch. | ja |
-| 145 | E-Mail vor der Wunschliste | **Jann im Projekt:** Gäste verschwinden ohne Kontakt. Nach „Wunschliste anlegen“ fragt Wishtale verpflichtend nach der E-Mail-Adresse, ohne Konto anzulegen; gespeichert am Gastkonto, nur für Nachrichten zur Liste. | offen |
+| 145 | E-Mail vor der Wunschliste | **Jann im Projekt:** Gäste verschwinden ohne Kontakt. Nach „Wunschliste anlegen“ fragt Wishtale verpflichtend nach der E-Mail-Adresse, ohne Konto anzulegen; gespeichert am Gastkonto, nur für Nachrichten zur Liste. | ja |
 
 ## Offen (noch kein Urteil)
 Alle offenen Punkte des Projekts liegen als Ordner in `docs/tribunal/`. Jann entscheidet auf der Entwickler-Seite, ob er dazu Meinungen möchte.
