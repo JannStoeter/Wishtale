@@ -2,7 +2,7 @@
  * App-Szenen für Instagram-Folien (Art „App-Ansicht“): ein schlicht gezeichnetes Handy mit einer echten Funktion von Wishtale.
  * Gezeichnet wird alles auf dem Canvas, ohne Bildschirmfotos und ohne echte Personendaten. Die Namen sind Beispiele.
  * Neue Szene = ein Eintrag in SCENES. Nur Funktionen zeigen, die es wirklich gibt.
- * Bausteine (k): bar, h, tabs, search, label, chips, row, zone, link, note, arrow, button, gap, toast.
+ * Bausteine (k): bar, h, hwrap, tabs, search, label, chips, row, zone, link, note, arrow, button, field, para, prof, adds, mi, gap, toast.
  */
 import { glyph } from '../lib/glyphcanvas.js';
 
@@ -131,6 +131,33 @@ export const SCENES = {
     { k: 'label', t: 'Link aus einem Shop' }, { k: 'search', t: 'shop.de/kaffeemuehle', link: true },
     r('Handkaffeemühle', 'Name, Preis und Bild übernommen', 'mug', 4, { right: 'ca. 45 €', hl: true }),
     { k: 'button', t: 'Wunsch speichern' },
+  ] },
+  // Kind-Konto anlegen und zu zweit verwalten (Erklär-Karussell k-kind-konto): Menü › + Kind-Konto, Formular, „Verwaltet von“ im Kind-Profil, Einladungsseite
+  kmenu: { label: 'Menü: Kind-Konto anlegen', avatar: 'A', blocks: [
+    { k: 'bar' }, { k: 'h', t: 'Menü' },
+    { k: 'label', t: 'Profile' }, { k: 'prof', t: 'Anna', tone: 1, on: true },
+    { k: 'adds', items: ['*Kind-Konto', 'Liste für einen Anlass'] },
+    { k: 'label', t: 'Wunschliste' }, { k: 'mi', t: 'Meine Wünsche', g: 'gift' }, { k: 'mi', t: 'Aus jedem Shop speichern', g: 'bag' },
+    { k: 'mi', t: 'Wunschzettel hochladen', g: 'camera' },
+  ] },
+  kneu: { label: 'Kind-Konto: Vorname und Geburtsdatum', avatar: 'A', blocks: [
+    { k: 'bar' }, { k: 'h', t: 'Kind-Konto anlegen' },
+    { k: 'field', l: 'Vorname', v: 'Emil' },
+    { k: 'field', l: 'Geburtsdatum', v: '14.03.2022', hint: 'Andere sehen nur das Alter, nie das Datum.' },
+    { k: 'field', l: 'Kleidergröße (freiwillig)', v: '104' },
+    { k: 'button', t: 'Anlegen und einrichten' },
+  ] },
+  kmit: { label: 'Kind-Profil: zweites Elternteil einladen', avatar: 'A', blocks: [
+    { k: 'bar' }, { k: 'chips', items: ['Ich', '*Emil'] }, { k: 'h', t: 'Profil von Emil', s: 'Kind-Konto, 4 Jahre' },
+    { k: 'label', t: 'Verwaltet von' },
+    { k: 'banner', t: 'Der Link ist fertig. Er gilt 14 Tage und lässt sich einmal einlösen.' },
+    { k: 'field', l: 'Einladungslink', v: 'wishtale.de/app/#mitverwalten/…' },
+    { k: 'button', t: 'Link teilen oder kopieren' },
+  ] },
+  kannehmen: { label: 'Einladung zum Mitverwalten annehmen', avatar: 'T', blocks: [
+    { k: 'bar' }, { k: 'label', t: 'Einladung' }, { k: 'hwrap', t: 'Anna lädt dich ein, das Wishtale von Emil mitzuverwalten' },
+    { k: 'para', t: 'Ihr pflegt dann gemeinsam Profil, Wünsche und Geschenke von Emil und seht beide, was reserviert ist. Emil bekommt davon nichts mit.' },
+    { k: 'button', t: 'Mitverwalten übernehmen' }, { k: 'small', t: 'Dafür brauchst du ein kostenloses Wishtale-Konto.' },
   ] },
 };
 
@@ -327,6 +354,48 @@ function drawBlock(ctx, b, x, y, w, sc) {
       return 54;
     }
     case 'small': { font(ctx, `400 12px ${BODY}`); ctx.fillStyle = C.muted; ctx.textAlign = 'center'; ctx.fillText(b.t, x + w / 2, y + 14); ctx.textAlign = 'left'; return 26; }
+    case 'prof': {
+      const [tb, tf] = TONE[(b.tone || 0) % TONE.length];
+      rr(ctx, x, y, w, 56, 14); ctx.fillStyle = C.card; ctx.fill(); ctx.strokeStyle = b.on ? C.green : C.line; ctx.lineWidth = b.on ? 1.8 : 1; ctx.stroke();
+      ctx.fillStyle = tb; ctx.beginPath(); ctx.arc(x + 30, y + 28, 17, 0, Math.PI * 2); ctx.fill();
+      font(ctx, `600 13px ${BODY}`); ctx.fillStyle = tf; ctx.textAlign = 'center'; ctx.fillText(b.t.slice(0, 1), x + 30, y + 33); ctx.textAlign = 'left';
+      font(ctx, `600 15px ${BODY}`); ctx.fillStyle = C.ink; ctx.fillText(b.t, x + 58, y + (b.s ? 25 : 33));
+      if (b.s) { font(ctx, `400 12.5px ${BODY}`); ctx.fillStyle = C.muted; ctx.fillText(b.s, x + 58, y + 43); }
+      if (b.on) { ctx.strokeStyle = C.green; ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x + w - 30, y + 28); ctx.lineTo(x + w - 25, y + 33); ctx.lineTo(x + w - 16, y + 23); ctx.stroke(); }
+      return 64;
+    }
+    case 'adds': {
+      let px = x;
+      for (const raw of b.items) {
+        const on = raw.startsWith('*'), t = '+  ' + raw.replace(/^\*/, '');
+        px += pill(ctx, px, y, t, on ? { bg: C.card, fg: C.ink, line: C.gold, size: 13, h: 34 } : { fg: C.muted, line: C.line, size: 13, weight: 500, h: 34 }) + 8;
+        if (on) { ctx.strokeStyle = C.gold; ctx.lineWidth = 2.2; ctx.stroke(); }
+      }
+      return 52;
+    }
+    case 'mi': {
+      glyph(ctx, b.g || 'gift', x + 2, y + 6, 20, C.muted);
+      font(ctx, `500 15px ${BODY}`); ctx.fillStyle = C.ink; ctx.fillText(b.t, x + 34, y + 22);
+      return 38;
+    }
+    case 'field': {
+      font(ctx, `600 13px ${BODY}`); ctx.fillStyle = C.ink; ctx.fillText(b.l, x, y + 14);
+      rr(ctx, x, y + 22, w, 42, 12); ctx.fillStyle = C.card; ctx.fill(); ctx.strokeStyle = C.line; ctx.lineWidth = 1.2; ctx.stroke();
+      font(ctx, `400 15px ${BODY}`); ctx.fillStyle = C.ink; ctx.fillText(fit(ctx, b.v, w - 28), x + 14, y + 48);
+      if (!b.hint) return 74;
+      font(ctx, `400 12px ${BODY}`); ctx.fillStyle = C.muted; ctx.fillText(fit(ctx, b.hint, w), x, y + 82);
+      return 94;
+    }
+    case 'para': {
+      font(ctx, `400 13.5px ${BODY}`); const lines = wrapLines(ctx, b.t, w);
+      ctx.fillStyle = C.muted; lines.forEach((l, i) => ctx.fillText(l, x, y + 14 + i * 20));
+      return lines.length * 20 + 12;
+    }
+    case 'hwrap': {
+      font(ctx, `400 28px ${DISP}`); const lines = wrapLines(ctx, b.t, w);
+      ctx.fillStyle = C.ink; lines.forEach((l, i) => ctx.fillText(l, x, y + 26 + i * 31));
+      return lines.length * 31 + 16;
+    }
     case 'gap': return b.h || 12;
     default: return 0;
   }

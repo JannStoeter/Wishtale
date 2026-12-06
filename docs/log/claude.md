@@ -595,3 +595,10 @@ Einträge nach `docs/log/README.md`, neue Einträge ans Ende.
 - Geprüft: ESLint, Build, Ablauf am Handy (Playwright, Supabase simuliert: falsche Adresse, richtige Adresse, Speichern in user_metadata.contact)
 - Datenbank und Dienste: Migration 0035 (nur Lese-Funktion für Admins) am 06.12. eingespielt, Eintrag 145 in tribunal_verdicts
 - Zurücknehmen: Merge-Commit reverten, `drop function public.admin_guest_contacts(int);`
+
+## 2026-12-06 · 146 · Erklär-Post Kind-Konto anlegen und zu zweit verwalten
+- Auftrag: Jann im Projekt („Bau mir einen Instagram Post erklärung wie man ein Kind Konto anlegt und gemeinsam verwaltet“)
+- Geändert: src/admin/ideas.js (`k-kind-konto`), src/admin/scenes.js (Szenen `kmenu`, `kneu`, `kmit`, `kannehmen`, neue Bausteine), CLAUDE.md, Dev 146
+- Geprüft: ESLint, Build, Folien im Browser gerendert (Playwright)
+- Datenbank und Dienste: Eintrag 146 in tribunal_verdicts
+- Zurücknehmen: Merge-Commit reverten

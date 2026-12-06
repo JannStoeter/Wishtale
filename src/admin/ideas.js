@@ -96,6 +96,21 @@ export const IDEAS = [
         cta('Eine Liste für euch beide', 'Leg die Wunschliste für dein Kind an, den Link findest du in der Bio.'),
       ],
     }) },
+  { id: 'k-kind-konto', group: 'Kinder', title: 'Karussell: Kind-Konto anlegen und zu zweit verwalten', desc: 'Säule „So geht’s“, Anleitung zum Speichern mit den echten Schritten: Menü › + Kind-Konto, Vorname und Geburtsdatum, Wünsche, im Kind-Profil das zweite Elternteil einladen, Einladung annehmen. Highlight „Kind-Konto“.', fields: [],
+    build: () => ({
+      title: 'Kind-Konto anlegen und zu zweit verwalten',
+      caption: 'So legst du für dein Kind ein eigenes Wishtale an und pflegst es zu zweit: Im Menü hinter deinem Avatar tippst du auf „Kind-Konto“, trägst Vorname und Geburtsdatum ein und sammelst die Wünsche, gern auch direkt vom abfotografierten Wunschzettel. Im Profil deines Kindes lädst du danach das zweite Elternteil mit einem Link ein, der 14 Tage gilt. Ab dann tragt ihr beide Wünsche ein und seht, was die Familie schon reserviert hat, und euer Kind bekommt davon nichts mit.\n\nEinladen, entfernen und das Konto löschen kann nur, wer das Kind-Konto angelegt hat, und mehr als zwei Verwaltende gibt es nicht.\n\nSpeichere dir den Beitrag für später, den Link findest du in der Bio.\n\n' + TAGS + ' #wunschzettel #weihnachtenmitkindern #elternsein #familienleben #anleitung',
+      slides: [
+        S({ eyebrow: 'Anleitung', title: 'So legst du ein Kind-Konto an und pflegst es zu zweit', sub: 'Wisch nach links, es dauert nur ein paar Minuten.' }),
+        S({ type: 'screen', scene: 'kmenu', eyebrow: 'Schritt 1', title: 'Tipp oben auf deinen Avatar und dann auf „Kind-Konto“' }),
+        S({ type: 'screen', scene: 'kneu', eyebrow: 'Schritt 2', title: 'Trag Vornamen und Geburtsdatum ein', sub: 'Damit passen die Ideen zum Alter, das Datum selbst sieht niemand.' }),
+        S({ type: 'screen', scene: 'zettel', eyebrow: 'Schritt 3', title: 'Trag Wünsche ein oder fotografier den Zettel ab' }),
+        S({ type: 'screen', scene: 'kmit', eyebrow: 'Schritt 4', title: 'Lade im Profil von Emil das zweite Elternteil ein', sub: 'Den Link schickst du selbst, er gilt 14 Tage.' }),
+        S({ type: 'screen', scene: 'kannehmen', eyebrow: 'Schritt 5', title: 'Tom öffnet den Link und verwaltet ab jetzt mit', sub: 'Tom braucht dafür ein eigenes, kostenloses Konto.' }),
+        S({ type: 'screen', scene: 'kind', eyebrow: 'Ihr beide', title: 'Ihr pflegt die Liste gemeinsam und seht, was reserviert ist', sub: 'Emil bekommt davon nichts mit.' }),
+        cta('Eine Liste für euch beide', 'Leg das Kind-Konto an, den Link findest du in der Bio.'),
+      ],
+    }) },
   { id: 'k-alter12', group: 'Kinder', title: 'Karussell: Ideen für 1- bis 2-Jährige', desc: 'Säule „Ideen nach Alter“, zum Speichern. Nur Arten von Spielzeug, keine Produkte und keine Links, darum ohne „Anzeige“. Ideen vor dem Posten selbst prüfen.', fields: [],
     build: () => ({
       title: 'Ideen für 1- bis 2-Jährige',
