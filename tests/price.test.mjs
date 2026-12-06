@@ -32,3 +32,11 @@ test('priceForWish: Amazon-Link wird nicht gelesen, dann Suche', async () => {
   assert.equal(readAmazon, false);
   assert.equal(r.price, 379.99);
 });
+
+test('fetchPage fragt nach einem Fehler einmal mit Browserkennung nach (Otto, 2026-12-06)', async () => {
+  const { fetchPage } = await import('../api/_lib/inspect.js');
+  const seen = [];
+  const r = await fetchPage('https://www.otto.de/p/x-C123456/', async (u, t = {}) => { seen.push(!!t.headers); return t.headers ? { status: 200, type: 'text/html', body: '<html></html>' } : { status: 404, body: '' }; });
+  assert.deepEqual(seen, [false, true]);
+  assert.equal(r.html, '<html></html>');
+});

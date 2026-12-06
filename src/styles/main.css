@@ -1842,3 +1842,16 @@ body.lp{background:#FFFDFA}
 .save-a .btn{width:100%;justify-content:center}
 .hdrsave,.hdrlogin{white-space:nowrap}
 
+/* Produkt aus dem eigenen Link: sichtbare Karte mit Haken zum Speichern (2026-12-06) */
+.wr-link{grid-template-columns:92px minmax(0,1fr) auto;border-color:color-mix(in srgb,var(--ok) 40%,var(--line));background:var(--surface)}
+.wr-link .wr-thumb{width:92px;height:92px;background:#fff;border:1px solid var(--line);position:relative}
+.wr-link .wr-thumb img{object-fit:contain}
+.wr-link .wr-thumb.wait{background:color-mix(in srgb,var(--accent) 8%,#fff)}
+.wr-link .wr-thumb .wr-lens{left:32px;top:32px}
+.wr-link .wr-body b{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto;line-height:1.3}
+.wr-link .eyebrow{font-size:11px;letter-spacing:.1em}
+.wr-link .wl-price{font-weight:700;font-size:15px;color:var(--ink)}
+.wr-ok{width:52px;height:52px;border-radius:50%;border:0;background:var(--ok);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px color-mix(in srgb,var(--ok) 35%,transparent)}
+.wr-ok svg{width:26px;height:26px;stroke-width:2.4}
+.wr-ok:hover{filter:brightness(1.08)}.wr-ok:focus-visible{outline:2px solid var(--ok);outline-offset:3px}
+.wr-foot{grid-column:1/-1;color:var(--muted);font-size:12.5px}

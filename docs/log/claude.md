@@ -602,3 +602,10 @@ Einträge nach `docs/log/README.md`, neue Einträge ans Ende.
 - Geprüft: ESLint, Build, Folien im Browser gerendert (Playwright)
 - Datenbank und Dienste: Eintrag 146 in tribunal_verdicts
 - Zurücknehmen: Merge-Commit reverten
+
+## 2026-12-06 · 147 · Otto-Links ohne Bild, Link-Karte mit Haken
+- Auftrag: Jann im Projekt („Wieder kein Bild“, „da muss das Produkt eigentlich sichtbar angezeigt werden und dann geht man nur noch auf einen Haken“)
+- Geändert: api/_lib/inspect.js (`fetchPage` zweiter Versuch), api/_lib/imgsearch.js (`linkKey`, `titleForLink`, `imageForWish`), src/views/wishprev.js (`LinkCard`), src/actions.js (`wrsave`, Kategorie bei Name aus Adresse), src/lib/imgfill.js, src/lib/pricefill.js, src/styles/main.css, Tests, CLAUDE.md, Dev 147
+- Geprüft: ESLint, Build, npm test, Karte im Browser gerendert (Playwright)
+- Datenbank und Dienste: Eintrag 147 in tribunal_verdicts
+- Zurücknehmen: Merge-Commit reverten

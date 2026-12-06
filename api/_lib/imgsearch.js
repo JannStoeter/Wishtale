@@ -4,7 +4,7 @@
  * keine Amazon-Hosts) und vom Browser in unseren eigenen Speicher kopiert. Ohne Schlüssel bleibt alles aus.
  */
 import { fetchImage, inspect, amazonPage } from './inspect.js';
-import { cleanShopTitle } from '../../src/lib/linkname.js';
+import { cleanShopTitle, nameFromLink } from '../../src/lib/linkname.js';
 
 const clean = q => String(q || '').replace(/\s+/g, ' ').trim().slice(0, 120);
 
@@ -83,6 +83,9 @@ export async function imageForWish({ t, q, brand, link, img } = {}, deps = {}) {
   const look = deps.look || (await lookFor(q || t));
   if (link && /^https:\/\//i.test(link) && !/(^|\.)(amazon\.|amzn\.)/i.test(host(link))) {
     try { const p = await read(link); if (p?.imageUrl) return { ...(await load(p.imageUrl)), source: host(link), via: 'link' }; } catch { /* weiter mit der Suche */ }
+    // Seite lässt sich nicht lesen: das Vorschaubild genau dieser Seite aus der Suchmaschine (gleiche Produktnummer in der Adresse)
+    const s = await titleForLink(link, deps).catch(() => null);
+    if (s?.imageUrl) { try { return { ...(await load(s.imageUrl)), source: host(link), via: 'link-suche', title: String(s.title || '').slice(0, 80) }; } catch { /* weiter */ } }
   }
   if (link && /(^|\.)(amazon\.|amzn\.)/i.test(host(link))) {
     // Amazon-Wunsch: zuerst das Bild der Amazon-Seite selbst (139, Jann), dann das Amazon-Bild aus der Suchmaschine (über die ASIN), sonst Otto
@@ -468,7 +471,7 @@ export function linkKey(link) {
   let u; try { u = new URL(link); } catch { return null; }
   const h = u.hostname.replace(/^www\./, '').toLowerCase();
   if (AMZ_HOST.test(h)) { const a = (u.pathname + '/').match(/\/(?:dp|gp\/product|gp\/aw\/d|exec\/obidos\/asin)\/([A-Z0-9]{10})(?:[/?]|$)/i); return a ? { amazon: true, id: a[1].toUpperCase(), host: h } : null; }
-  const parts = u.pathname.split('/').map(p => p.replace(/\.(html?|php|aspx?)$/i, '')).filter(p => /\d{4,}/.test(p) && p.length <= 80);
+  const parts = u.pathname.split('/').map(p => p.replace(/\.(html?|php|aspx?)$/i, '')).filter(p => /\d{4,}/.test(p) && p.length <= 200);
   const id = parts.map(p => (p.match(/[a-z]*\d[\da-z]{4,}/gi) || []).sort((a, b) => b.length - a.length)[0] || '').sort((a, b) => b.length - a.length)[0];
   return id && id.length >= 6 ? { amazon: false, id, host: h } : null;
 }
@@ -477,7 +480,9 @@ export async function titleForLink(link, { fetchJson } = {}) {
   const k = linkKey(link);
   if (!k) return null;
   const has = r => { try { const u = new URL(r.url); return (u.pathname + u.search).toLowerCase().includes(k.id.toLowerCase()) && (k.amazon ? /(^|\.)amazon\./i.test(u.hostname) : u.hostname.replace(/^www\./, '').toLowerCase() === k.host); } catch { return false; } };
-  const queries = k.amazon ? ['site:amazon.de ' + k.id, k.id + ' amazon'] : ['site:' + k.host + ' ' + k.id, k.id];
+  // Ohne Amazon zusätzlich mit den Wörtern der Adresse (Otto-Nummern wie „C2021195931“ kennt die Suchmaschine oft nicht, den Namen schon)
+  const words = k.amazon ? '' : nameFromLink(link);
+  const queries = k.amazon ? ['site:amazon.de ' + k.id, k.id + ' amazon'] : ['site:' + k.host + ' ' + k.id, ...(words ? ['site:' + k.host + ' ' + words] : []), k.id];
   for (const q of queries) {
     const json = await webJson(q, { fetchJson });
     const r = (json?.web?.results || []).find(x => has(x) && x.title);
