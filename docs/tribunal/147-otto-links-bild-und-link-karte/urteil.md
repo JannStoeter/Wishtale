@@ -3,7 +3,7 @@ topic: 147-otto-links-bild-und-link-karte
 status: entschieden
 option: Browserkennung beim zweiten Versuch, Suchmaschinen-Ausweg für lange Adressen, Link-Karte mit Haken
 datum: 2026-12-06
-umgesetzt: offen
+umgesetzt: 550f2b9
 ---
 - `fetchPage()` (`api/_lib/inspect.js`) fragt nach einem Fehlerstatus einmal mit Browserkennung nach, Log `seite-status` (Host, erster und zweiter Status).
 - `linkKey()` liest Produktnummern auch aus langen Adressteilen (bis 200 Zeichen, Otto „C2021195931“), `titleForLink()` sucht zusätzlich mit den Wörtern der Adresse (`site:<shop> <Name aus der Adresse>`).
