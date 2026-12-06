@@ -62,3 +62,13 @@ test('Amazon-Wunsch mit ungenauem Namen sucht mit dem echten Produktnamen', asyn
   await imageForWish({ t: 'Messerset', link: 'https://www.amazon.de/dp/B0G1YAAAAA' }, { fetchJson, read: async () => null, load: async () => null, look: async () => false });
   assert.ok(seen.some(q => q.includes('WMF Messerset 6-teilig Spitzenklasse Plus')), seen.join(' | '));
 });
+
+test('Otto-Link mit langer Adresse: Name und Vorschaubild über die Suche, wenn die Seite nicht lesbar ist (2026-12-06)', async () => {
+  const L = 'https://www.otto.de/p/lego-kreative-fahrzeuge-10474-lego-duplo-my-first-konstruktionsspielsteine-42-st-made-in-europe-C2021195931/?variationId=2021194171#ech=29943204';
+  assert.equal(linkKey(L).id, 'C2021195931');
+  const fetchJson = async q => (/Lego/.test(q) ? { web: { results: [{ url: 'https://www.otto.de/p/lego-kreative-fahrzeuge-10474-lego-duplo-my-first-konstruktionsspielsteine-42-st-made-in-europe-C2021195931/', title: 'LEGO® Kreative Fahrzeuge (10474) | OTTO', thumbnail: { original: 'https://i.otto.de/i/otto/x.jpg' } }] } } : { web: { results: [] } });
+  const t = await titleForLink(L, { fetchJson });
+  assert.equal(t.imageUrl, 'https://i.otto.de/i/otto/x.jpg');
+  const im = await imageForWish({ t: 'Lego Kreative Fahrzeuge 10474', link: L }, { fetchJson, read: async () => { throw new Error('404'); }, load: async u => ({ data: Buffer.from('x'), url: u }), look: async () => true });
+  assert.equal(im.via, 'link-suche');
+});

@@ -14,6 +14,7 @@ import { HttpError } from './auth.js';
 import { cleanShopTitle } from '../../src/lib/linkname.js';
 
 const MAX_BYTES = 1_500_000, MAX_HOPS = 4, TIMEOUT = 7000;
+const BROWSER = { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8', 'accept-language': 'de-DE,de;q=0.9,en;q=0.5' };
 
 /** Ist die Adresse öffentlich erreichbar (und nicht intern, lokal oder reserviert)? */
 export function isPublicIp(ip) {
@@ -90,6 +91,12 @@ export async function fetchPage(raw, doRequest = request) {
   for (let hop = 0; hop <= MAX_HOPS; hop++) {
     let r;
     try { r = await doRequest(u); } catch (e) { throw new HttpError(502, /timeout/i.test(String(e.message)) ? 'Die Seite hat nicht rechtzeitig geantwortet.' : 'Die Seite konnte nicht geladen werden.'); }
+    if (r.status >= 400) {
+      // Manche Shops (Otto, 2026-12-06) antworten einer Leser-Kennung mit einem Fehler, zeigen dieselbe Seite einem Browser aber. Einmal mit Browserkennung nachfragen.
+      const first = r.status;
+      try { const b = await doRequest(u, { headers: BROWSER }); if (b && (b.location || b.status < 400)) r = b; } catch { /* beim ersten Ergebnis bleiben */ }
+      console.log('seite-status', JSON.stringify({ host: u.hostname, erst: first, dann: r.status || (r.location ? 'weiter' : 0) }));
+    }
     if (r.location) { try { u = checkUrl(new URL(r.location, u).href); } catch (e) { throw e.status === 422 ? e : new HttpError(422, 'Die Seite leitet auf eine Adresse weiter, die wir nicht lesen können.'); } continue; }
     if (r.status === 403 || r.status === 429 || r.status === 503) throw new HttpError(422, 'Diese Seite lässt automatisches Lesen nicht zu.');
     if (r.status >= 400) throw new HttpError(422, 'Die Seite wurde nicht gefunden.');

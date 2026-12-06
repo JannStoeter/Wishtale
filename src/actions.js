@@ -137,9 +137,9 @@ function setRec(o){S.ui.wr=o;drawRec()}
 const canAi=()=>S.auth.user&&S.me.handle&&/^[a-z0-9-]{3,31}$/.test(S.me.handle);
 /** Bild zum Kandidaten im Hintergrund holen; die Karte bekommt es, sobald es da ist. */
 function candImage(cand,imageUrl){
-  if(!S.auth.user)return;
+  if(!S.auth.user){cand.imgWait=false;return}
   const seq=S.ui.wr?.seq;
-  fetchProductImage(imageUrl||null,imageUrl?undefined:cand.q||cand.t).then(im=>{if(S.ui.wr?.seq!==seq)return;cand.img={blob:im.blob,preview:im.preview,src:im.src};if(S.ui.wr.auto)takeImg(cand.img);drawRec()}).catch(()=>{});
+  fetchProductImage(imageUrl||null,imageUrl?undefined:cand.q||cand.t).then(im=>{if(S.ui.wr?.seq!==seq)return;cand.img={blob:im.blob,preview:im.preview,src:im.src};cand.imgWait=false;if(S.ui.wr.auto)takeImg(cand.img);drawRec()}).catch(()=>{cand.imgWait=false;if(S.ui.wr?.seq===seq)drawRec()});
 }
 /** Bild aus dem eigenen Link übernehmen, aber nie ein eigenes Foto, ein entferntes oder das Bild eines bestehenden Wunsches ersetzen. */
 function takeImg(img){
@@ -176,7 +176,7 @@ function prepWish(f){
     if(!tEl.value.trim()){
       const r=S.ui.wr,name=(r&&r.cand&&r.cand.t)||nameFromLink((f.elements.link?.value||'').trim());
       if(!name){tEl.classList.add('attn');tEl.focus();const st=f.querySelector('#wdup');if(st){st.hidden=false;st.textContent=lk?'Den Namen konnten wir aus diesem Link nicht lesen. Schreib oben kurz, was es ist, der Link bleibt dabei.':'Schreib kurz, was du dir wünschst, oder füge einen Link ein.'}return false}
-      tEl.value=name.slice(0,160);
+      tEl.value=name.slice(0,160);const sel=f.elements.c;if(sel&&!sel.dataset.touched)sel.value=guessCategory(tEl.value,sel.value);
     }
     return true;
   })();
@@ -280,14 +280,14 @@ async function readLinkNow(f,raw0){
     say('Wir suchen den Namen zu diesem Amazon-Link …');
     const found=await linkTitle(r.url);if(f.elements.link.value!==r.url)return;
     const title=(found&&found.title)||r.title;
-    if(title){const pr=found&&found.price?Math.round(found.price*100)/100:null;const cand={t:title,q:title,price:pr,src:'amazon'};showCand(cand,typed);candImage(cand,found&&found.imageUrl||undefined);autoTake(cand);say(`Der Amazon-Link ist übernommen${found?'':', den Namen haben wir aus der Adresse gelesen, prüf ihn kurz'}.${pr?'':' Den Preis sucht Wishtale nach dem Speichern.'}`)}
+    if(title){const pr=found&&found.price?Math.round(found.price*100)/100:null;const cand={t:title,q:title,price:pr,src:'amazon',host:'amazon.de',imgWait:true};showCand(cand,typed);candImage(cand,found&&found.imageUrl||undefined);autoTake(cand);say(`Der Amazon-Link ist übernommen${found?'':', den Namen haben wir aus der Adresse gelesen, prüf ihn kurz'}.${pr?'':' Den Preis sucht Wishtale nach dem Speichern.'}`)}
     else{setRec({st:'none',msg:''});say(typed?'Der Amazon-Link ist gespeichert und gehört zu deinem Wunsch.':'Der Amazon-Link ist gespeichert. Den Namen konnten wir nicht finden, trag oben kurz ein, was es ist.')}
     return;
   }
   say('Wir lesen den Link …');setRec({st:'loading',t:typed,seq:(S.ui.wr?.seq||0)+1});
   try{
     const p=await inspectLink(raw);
-    const pf=priceField(p),cand={t:p.title.slice(0,160),q:p.title,price:pf?+pf.replace(',','.'):null,est:false,src:'link',size:p.size};
+    const pf=priceField(p),cand={t:p.title.slice(0,160),q:p.title,price:pf?+pf.replace(',','.'):null,est:false,src:'link',size:p.size,host:p.host||'',imgWait:!!p.imageUrl};
     showCand(cand,typed);if(p.imageUrl)candImage(cand,p.imageUrl);autoTake(cand);
     if(p.size&&f.elements.note&&!/gr(ö|oe)ße:/i.test(f.elements.note.value))f.elements.note.value=(f.elements.note.value.trim()?f.elements.note.value.trim()+'\n':'')+`Größe: ${p.size}`;
     if(p.source==='suche'){say(`Die Seite lässt automatisches Lesen nicht zu, den Namen haben wir über die Suche gefunden: ${p.title}. Prüf ihn kurz, den Preis trägst du am besten selbst ein.`);return}
@@ -518,6 +518,7 @@ readlink(el,auto){
   return job;
  },
  wraccept(){const r=S.ui.wr;if(!r||!r.cand)return;applyCand(r.cand);r.accepted=true;drawRec();if(r.cand.src!=='link')attachAmazon(r.cand)},
+ wrsave(){const f=wform();if(!f)return;const b=f.querySelector('.sheet-foot button[type=submit]');if(f.requestSubmit)f.requestSubmit(b||undefined);else b?.click()},
  wrreject(){
   const r=S.ui.wr,f=wform();if(!r||!f)return;
   const t=(f.elements.t.value.trim()||r.t||r.cand?.t||'').slice(0,120);
