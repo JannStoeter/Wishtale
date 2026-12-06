@@ -20,6 +20,7 @@ import { IdeaModal } from './inspiration.js';
 import { AMAZON_DISCLOSURE, searchUrl } from '../lib/shops.js';
 import { OccModal, isOcc } from './occasion.js';
 import { GLOGO } from './wishes.js';
+import { needContact } from '../lib/contact.js';
 
 export function AcctModal(){
   const rows=Object.entries(S.accounts).filter(([,a])=>!isOcc(a)).map(([id,a])=>`<div class="altrow" style="grid-template-columns:44px 1fr auto"><span class="av t${a.tone}" style="width:44px;height:44px">${initials(a.name)}</span><div><strong>${esc(a.name)}${a.age?`, ${a.age}`:''}</strong><br><span class="muted" style="font-size:13.5px">${a.shared?'Kind-Konto, gemeinsam mitverwaltet':a.managed?`Kind-Konto, verwaltet von ${esc(S.accounts.me.name)}`:'Hauptkonto'}</span></div>${S.ui.acct===id?'<span class="chip ok">Aktiv</span>':`<button class="btn sec sm" data-act="acct" data-id="${id}">Wechseln</button>`}</div>`).join('');
@@ -64,6 +65,7 @@ export function AmazonModal(){
   </div></div>`;
 }
 export function Modal(){
+  if(needContact())return ContactModal(); // Pflicht vor der eigenen Liste (145), andere Fenster warten dahinter
   const m=S.ui.modal;if(!m)return '';
   if(m==='welcome')return WelcomeModal();
   if(m==='invite')return InviteModal();
@@ -125,6 +127,25 @@ export function Modal(){
    </form></div></div>`;
 }
 
+/**
+ * E-Mail vor der Wunschliste (145, Jann): Gastkonten geben einmal ihre Adresse an, bevor es losgeht. Kein Konto, kein Passwort, ohne Überspringen.
+ * Das Fenster lässt sich nicht wegklicken; wer schon ein Konto hat, kommt über „Anmelden“ weiter.
+ */
+function ContactModal(){
+  const c=S.ui.contact||{};
+  return `<div class="scrim"><div class="sheet narrow savesheet contactsheet" role="dialog" aria-modal="true" aria-labelledby="mt">
+   <div class="ct-ic" aria-hidden="true">${ic('lock')}</div>
+   <h2 id="mt">Damit nichts verloren geht</h2>
+   <p class="muted">Gib deine E-Mail-Adresse ein, dann kann deine Wunschliste gleich losgehen. Ein Konto legst du damit noch nicht an.</p>
+   <form data-form="contact" novalidate>
+    <div class="fld"><label for="ce" class="vh">Deine E-Mail-Adresse</label><input id="ce" name="email" type="email" class="inp big" required autocomplete="email" inputmode="email" maxlength="254" placeholder="deine@email.de" value="${esc(c.email||'')}"></div>
+    ${c.error?`<p role="alert" class="comerr">${esc(c.error)}</p>`:''}
+    <button class="btn pri ct-go" ${c.busy?'disabled':''}>${c.busy?'Einen Moment …':'Zu meiner Wunschliste'}</button>
+   </form>
+   <p class="ct-small">Wir schreiben dir nur, wenn es um deine Wunschliste geht, zum Beispiel bevor eine ungesicherte Liste gelöscht würde. Mehr dazu in der <a href="/datenschutz#wunschliste-ohne-konto" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+   <p class="ct-small"><a href="#anmelden" class="linkbtn">Ich habe schon ein Konto</a></p>
+  </div></div>`;
+}
 /* 108: Ein Wunsch wurde selbst erfüllt. Kleines Fenster mit Glückwunsch, Fundort und Rückweg. */
 /** Wunschliste sichern (141): erscheint beim Teilen und beim Verlassen, solange die Liste noch ohne Konto ist. Google ist ein Klick, E-Mail geht auch. */
 function SaveModal(){

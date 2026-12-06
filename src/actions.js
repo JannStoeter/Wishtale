@@ -19,6 +19,7 @@ import { inspectLink, priceField, summary, linkTitle } from './lib/inspect.js';
 import { homeIdeasVisible, setHomeIdeasVisible } from './lib/homeideas.js';
 import { hidePromo } from './views/inspiration.js';
 import { track } from './lib/track.js';
+import { saveContact, validEmail, needContact } from './lib/contact.js';
 import { saveGift, removeGift } from './lib/given.js';
 import { readZettelRemote } from './lib/zettel.js';
 import { findDupe } from './lib/dupes.js';
@@ -376,7 +377,7 @@ const A={
  prio(el){const w=S.me.wishes.find(x=>x.id===el.dataset.id);w.prio=w.prio%3+1;toast('Priorität: '+PRIO[w.prio]);render()},
  delw(el){S.ui.modal=null;const old=S.me.wishes.find(x=>x.id===el.dataset.id);if(old&&old.img)dropImage(old.img);S.me.wishes=S.me.wishes.filter(x=>x.id!==el.dataset.id);render()},
  modal(el){if(el.dataset.v==='tour'){endGuide();S.ui.helpTab=el.dataset.help||'guides'}if(el.dataset.v==='wish'){S.ui.editWish=null;S.ui.wishImg=null;S.ui.wr=null;S.ui.wtab=el.dataset.tab||null;S.ui.ws=null;if(wishTab()==='ideen')loadSelfIdeas()}if(el.dataset.v==='zettel')S.ui.zt=null;if(el.dataset.v==='mailme')S.ui.mm=null;S.ui.modal=el.dataset.v;render();setTimeout(()=>(document.querySelector('.sheet .wpane:not([hidden]) input')||document.querySelector('.sheet input,.sheet select'))?.focus({preventScroll:true}),30)},
- close(){if(S.ui.guide)endGuide();if(S.ui.modal==='welcome'){markWelcomed();stopWelcome()}S.ui.modal=null;S.ui.editWish=null;render()},
+ close(){if(needContact())return;if(S.ui.guide)endGuide();if(S.ui.modal==='welcome'){markWelcomed();stopWelcome()}S.ui.modal=null;S.ui.editWish=null;render()},
  wtab(el){showScene(+el.dataset.i,true)},
  inviteopen(){S.ui.invm={list:[],link:'',error:'',busy:false};S.ui.modal='invite';render();listInvites().then(l=>{if(S.ui.invm)S.ui.invm.list=l;if(S.ui.modal==='invite')render()}).catch(()=>{})},
  invitenew(){if(S.ui.invm){S.ui.invm.link='';S.ui.invm.error=''}render()},
@@ -825,6 +826,16 @@ document.addEventListener('submit',e=>{
     if(!i.ok){toast(i.error);return}
     S.me.social={...(p.value?{pinterest:p.value}:{}),...(i.value?{instagram:i.value}:{})};
     toast(p.value||i.value?'Gespeichert. Deine Freunde sehen jetzt, was dich inspiriert.':'Die Links sind wieder entfernt.');render();return;
+  }
+  if(kind==='contact'){ // E-Mail vor der Wunschliste (145)
+    const email=(fd.get('email')||'').trim().toLowerCase();
+    if(!validEmail(email)){S.ui.contact={email,error:'Bitte gib eine gültige E-Mail-Adresse ein, zum Beispiel name@beispiel.de.'};render();setTimeout(()=>document.getElementById('ce')?.focus(),30);return}
+    S.ui.contact={email,busy:true};render();
+    saveContact(email).then(ok=>{
+      if(!ok){S.ui.contact={email,error:'Das hat gerade nicht geklappt. Versuch es bitte noch einmal.'};render();return}
+      S.ui.contact=null;if(S.ui.modal==='kontakt')S.ui.modal=null;track('step',{label:'contact_ok',once:true,path:'/app/'});render();
+    });
+    return;
   }
   if(kind==='mailme'){ // Gast: Link zu den eigenen Reservierungen per Mail (106)
     const email=(fd.get('email')||'').trim(),handle=S.guest?.handle||S.ui.person||'';

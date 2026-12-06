@@ -1829,6 +1829,15 @@ body.lp{background:#FFFDFA}
 /* Wunschliste sichern (141) */
 .savesheet h2{margin:0 0 6px}
 .savesheet .muted{margin:0 0 16px}
+/* E-Mail vor der Wunschliste (145) */
+.contactsheet{text-align:center}
+.contactsheet .ct-ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;margin:2px auto 12px;background:color-mix(in srgb,var(--ok) 12%,#fff);color:var(--ok)}
+.contactsheet form{display:grid;gap:10px;text-align:left}
+.contactsheet .fld{margin:0}
+.contactsheet .ct-go{width:100%;justify-content:center}
+.contactsheet .comerr{margin:0}
+.contactsheet .ct-small{font-size:13px;color:var(--muted);margin:14px 0 0;line-height:1.45}
+.contactsheet .ct-small+.ct-small{margin-top:8px}
 .save-a{display:grid;gap:10px}
 .save-a .btn{width:100%;justify-content:center}
 .hdrsave,.hdrlogin{white-space:nowrap}

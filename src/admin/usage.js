@@ -11,8 +11,8 @@ export async function mount(el) {
   let days = 1, src = '', data = null, err = '';
   const load = async () => {
     el.innerHTML = head() + '<p class="muted">Wird geladen …</p>';
-    const [{ data: d, error }, dv, fn] = await Promise.all([sb.rpc('admin_usage', { p_days: days }), sb.rpc('admin_usage_devices', { p_days: days }), sb.rpc('admin_funnel', { p_days: days, p_source: src || null })]);
-    if (error) { err = error.message; data = null; } else { data = d; data.byArea = dv.error ? null : dv.data; data.fn = fn.error ? null : fn.data; err = ''; }
+    const [{ data: d, error }, dv, fn, gc] = await Promise.all([sb.rpc('admin_usage', { p_days: days }), sb.rpc('admin_usage_devices', { p_days: days }), sb.rpc('admin_funnel', { p_days: days, p_source: src || null }), sb.rpc('admin_guest_contacts', { p_days: Math.max(days, 30) })]);
+    if (error) { err = error.message; data = null; } else { data = d; data.byArea = dv.error ? null : dv.data; data.fn = fn.error ? null : fn.data; data.contacts = gc.error ? null : gc.data; err = ''; }
     draw();
   };
   const head = () => `<div class="head"><div><h1>Auswertung</h1><p class="muted">${days === 1 ? `Heute seit Mitternacht, Stand ${new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr. ` : ''}So wird Wishtale genutzt. Die Zahlen kommen ohne Cookies und ohne Wiedererkennung einzelner Menschen zustande.</p></div>
@@ -76,6 +76,8 @@ export async function mount(el) {
     ], gt = Math.max(1, g.potential); return `<section class="card"><h2>Vom Gast zum Konto</h2>
      <ol class="funnel">${gs.map(([l, n, h], i) => `<li><div class="frow"><span>${esc(l)}</span><b>${nf(n)}</b></div><div class="fbar"><i style="width:${Math.min(100, Math.round(n / gt * 100))}%"></i></div><small class="muted">${i ? `${pct(n, gs[i - 1][1])} vom Schritt davor` : ''}${h ? (i ? ' · ' : '') + esc(h) : ''}</small></li>`).join('')}</ol>
      <p class="hint">Gäste zählen nicht als Konto. Gerade offen sind ${nf(g.open)} Gastlisten ohne Konto, Wishtale löscht sie 30 Tage nach der letzten Änderung. Darum werden ältere Zeiträume bei den potenziellen Nutzern mit der Zeit kleiner.</p></section>`; })() : ''}
+    ${data.contacts ? `<section class="card"><h2>Gäste mit E-Mail</h2>${data.contacts.length ? `<table><tbody>${data.contacts.map(c => `<tr><td>${esc(c.email || '')}</td><td style="text-align:right">${new Date(c.at).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' })}</td><td style="text-align:right">${nf(c.wishes)} Wünsche</td><td style="text-align:right">${c.saved ? 'Konto' : 'Gast'}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">Noch keine.</p>'}
+     <p class="hint">Adressen, die Gäste vor ihrer Wunschliste angegeben haben (letzte 30 Tage oder der gewählte Zeitraum). Sie dürfen nur für Nachrichten zur eigenen Wunschliste genutzt werden, nicht für Werbung. Ungesicherte Gastkonten löscht Wishtale nach 30 Tagen samt Adresse.</p></section>` : ''}
     ${data.byArea && data.byArea.links ? (() => { const L = data.byArea.links; return `<section class="card"><h2>Geteilte Links</h2>
      <div class="stats">${[['Geöffnet', L.opens], ['Verschiedene Menschen', L.visitors], ['Davon am Handy', L.visitors ? pct(L.mobile, L.visitors) : '–'], ['Alle Gastaufrufe', L.guest_all]].map(([l, n]) => `<div class="stat"><b>${typeof n === 'number' ? nf(n) : n}</b><span>${l}</span></div>`).join('')}</div>
      ${days > 1 ? bars(L.daily, 'n', 'Geöffnete geteilte Links pro Tag') : ''}
