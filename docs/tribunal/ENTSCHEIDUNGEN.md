@@ -133,7 +133,7 @@ Stand: 2026-11-26
 | 145 | E-Mail vor der Wunschliste | **Jann im Projekt:** Gäste verschwinden ohne Kontakt. Nach „Wunschliste anlegen“ fragt Wishtale verpflichtend nach der E-Mail-Adresse, ohne Konto anzulegen; gespeichert am Gastkonto, nur für Nachrichten zur Liste. | ja |
 | 146 | Erklär-Post Kind-Konto | **Jann im Projekt:** „Ich will jetzt mehr erklär Posts haben“, zuerst Kind-Konto anlegen und gemeinsam verwalten. Karussell `k-kind-konto` im Instagram-Studio mit vier neuen Handy-Szenen. | ja, `01808b6` |
 | 147 | Otto-Links: Bild, Preis, Link-Karte | **Jann im Projekt:** „Wieder kein Bild“ und „da muss das Produkt eigentlich sichtbar angezeigt werden und dann geht man nur noch auf einen Haken“. Zweiter Leseversuch mit Browserkennung, Suchmaschinen-Ausweg für lange Adressen, Link-Karte mit Haken zum Speichern. | ja, offen |
-| 148 | Notiz auf der Wunschkarte | **Jann im Projekt:** „kannst du bitte die Notizen zu einem Artikel direkt vorne in der Ansicht erscheint?“ Notiz als ruhiger Kasten auf Karte und Listenzeile (auch Gastansicht), in der Wunschansicht mit Überschrift „Notiz“. | ja, offen |
+| 148 | Notiz auf der Wunschkarte | **Jann im Projekt:** „kannst du bitte die Notizen zu einem Artikel direkt vorne in der Ansicht erscheint?“ Notiz als ruhiger Kasten auf Karte und Listenzeile (auch Gastansicht), in der Wunschansicht mit Überschrift „Notiz“. | ja, `c51ac80` |
 
 ## Offen (noch kein Urteil)
 Alle offenen Punkte des Projekts liegen als Ordner in `docs/tribunal/`. Jann entscheidet auf der Entwickler-Seite, ob er dazu Meinungen möchte.
