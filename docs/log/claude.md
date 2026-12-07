@@ -609,3 +609,10 @@ Einträge nach `docs/log/README.md`, neue Einträge ans Ende.
 - Geprüft: ESLint, Build, npm test, Karte im Browser gerendert (Playwright)
 - Datenbank und Dienste: Eintrag 147 in tribunal_verdicts
 - Zurücknehmen: Merge-Commit reverten
+
+## 2026-12-07 · 148 · Notiz auf der Wunschkarte
+- Auftrag: Jann im Projekt („die Notizen zu einem Artikel direkt vorne in der Ansicht“)
+- Geändert: src/views/card.js (`noteOf`), src/views/wishmodal.js (`.wm-note`), src/styles/main.css, CLAUDE.md, Dev 148
+- Geprüft: ESLint, Build, Liste am Handy, Karten am Computer und Wunschansicht im Browser gerendert (Playwright, Demo)
+- Datenbank und Dienste: Eintrag 148 in tribunal_verdicts
+- Zurücknehmen: Merge-Commit reverten

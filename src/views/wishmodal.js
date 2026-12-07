@@ -173,7 +173,7 @@ export function WishModal() {
     <div>
      <p class="eyebrow">${esc(meta.join(' · '))}</p>
      <h2 id="mt">${esc(w.t)}</h2>
-     ${w.note ? `<p class="muted" style="margin-top:6px">${esc(w.note)}</p>` : ''}
+     ${w.note ? `<p class="wm-note"><span>Notiz</span>${esc(w.note)}</p>` : ''}
      ${w.via ? `<span class="chip gold" style="margin-top:8px">Tipp von ${esc(viaName(w.via))}</span>` : ''}
      ${w.img && imgFrom(w.imgSrc) ? `<p class="muted tiny" style="margin-top:6px">Bild von ${esc(imgFrom(w.imgSrc))}</p>` : ''}
     </div>
