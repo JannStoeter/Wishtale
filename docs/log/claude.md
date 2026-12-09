@@ -616,3 +616,10 @@ Einträge nach `docs/log/README.md`, neue Einträge ans Ende.
 - Geprüft: ESLint, Build, Liste am Handy, Karten am Computer und Wunschansicht im Browser gerendert (Playwright, Demo)
 - Datenbank und Dienste: Eintrag 148 in tribunal_verdicts
 - Zurücknehmen: Merge-Commit reverten
+
+## 2026-12-09 · Grammatik in der Gastansicht von Kind-Konten
+- Auftrag: Jann im Projekt (Prüfung der Kind-Konten Marje und Sophia)
+- Geändert: src/views/giver.js („Die Eltern sehen, was reserviert ist“ statt „Die Eltern sieht“)
+- Geprüft: ESLint, Build, Gastansicht beider Kinder lokal gegen die echte Datenbank gerendert
+- Datenbank und Dienste: keine
+- Zurücknehmen: Merge-Commit reverten
