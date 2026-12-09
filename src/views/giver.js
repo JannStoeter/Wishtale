@@ -10,6 +10,7 @@ import { WishCard, WishRow } from './card.js';
 import { Tip } from './tips.js';
 import { AMAZON_DISCLOSURE, searchUrl } from '../lib/shops.js';
 import { IdeaCard } from './inspiration.js';
+import { wishGlyph } from '../lib/wishicon.js';
 import { PastGifts } from './given.js';
 import { ideasOf, aiStatus, gkey } from '../lib/ideas.js';
 import { AiLoading } from './ailoading.js';
@@ -153,7 +154,7 @@ export function Ideen(p){
 }
 export function RecCard(g){
   const {it,why}=g,saved=S.ui.saved[it.id];
-  return `<article class="rec">${art(it.a,CATS.find(c=>c.id===it.c).t)}<div>
+  return `<article class="rec"><span class="art mono t${(CATS.find(c=>c.id===it.c)?.t??0)%6}" aria-hidden="true">${wishGlyph(it.t,it.c)}</span><div>
    <h3>${esc(it.t)}</h3>
    <p class="why">${why.slice(0,3).join(' ')}</p>
    <div class="row" style="gap:6px"><span class="chip" title="Schätzung, kein Live-Preis">Preisrahmen ca. ${money(it.p)}</span><span class="chip ${it.k==='erlebnis'?'gold':''}">${it.k==='erlebnis'?'Erlebnis':'Geschenk'}</span>${it.k==='ding'?`<a class="btn amz sm" href="${searchUrl.amazon(it.q||it.t)}" target="_blank" rel="noopener noreferrer sponsored nofollow">Bei Amazon suchen</a>`:''}<button class="chip ${saved?'on':''}" data-act="save" data-id="${it.id}" aria-pressed="${!!saved}">${saved?'Gemerkt':'Merken'}</button></div></div></article>`;

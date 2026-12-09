@@ -617,9 +617,9 @@ Einträge nach `docs/log/README.md`, neue Einträge ans Ende.
 - Datenbank und Dienste: Eintrag 148 in tribunal_verdicts
 - Zurücknehmen: Merge-Commit reverten
 
-## 2026-12-09 · Grammatik in der Gastansicht von Kind-Konten
-- Auftrag: Jann im Projekt (Prüfung der Kind-Konten Marje und Sophia)
-- Geändert: src/views/giver.js („Die Eltern sehen, was reserviert ist“ statt „Die Eltern sieht“)
+## 2026-12-09 · Gastansicht von Kind-Konten: Katalog-Ideen nach Alter
+- Auftrag: Jann im Projekt (Prüfung der Kind-Konten Marje und Sophia, „SIKU Traktor für ein 9-jähriges Mädchen“, „Bewusst ausgelassen“ mit Kaffee-Ideen)
+- Geändert: src/data/content.js (Kinder-Ideen mit `ages`), src/logic.js (`AGE`, Alter prüfen, Altersgründe nicht unter „Bewusst ausgelassen“), src/views/giver.js (Katalog-Karten mit Symbol statt Stockfoto, „Die Eltern sehen“)
 - Geprüft: ESLint, Build, Gastansicht beider Kinder lokal gegen die echte Datenbank gerendert
 - Datenbank und Dienste: keine
 - Zurücknehmen: Merge-Commit reverten

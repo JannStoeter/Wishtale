@@ -8,8 +8,11 @@ import { isKid } from './lib/age.js';
 
 export const tagsOf=p=>p.interests.map(l=>ACT.find(a=>a.l===l)?.t).filter(Boolean);
 export const ownedOf=p=>p.wishes.filter(w=>w.status==='selbst');
+/** Grund für Ideen, die nicht zum Alter passen. Er steht nie unter „Bewusst ausgelassen“, dort stehen nur Gründe, die die Person selbst betreffen. */
+export const AGE='Nicht altersgerecht.';
 export function excluded(p,item){
-  if(isKid(p)&&item.c&&item.c!=='spielen'&&!item.kid)return 'Nicht altersgerecht.'; // Kind-Konten: nur Kinder-Ideen aus dem Katalog
+  if(isKid(p)&&item.c&&item.c!=='spielen'&&!item.kid)return AGE; // Kind-Konten: nur Kinder-Ideen aus dem Katalog
+  if(item.ages&&p.age!=null&&isKid(p)&&(p.age<item.ages[0]||p.age>item.ages[1]))return AGE; // Kinder-Ideen nur im passenden Alter
   const known=[];
   p.wishes.filter(w=>w.vis!=='privat').forEach(w=>known.push({k:w.kw,why:w.status==='selbst'?`${p.name} hat das schon (${w.t}).`:`Steht schon auf ${gen(p.name)} Liste (${w.t}).`}));
   (p.gifts||p.history||[]).forEach(g=>known.push({k:g.kw||[],why:`${p.name} hat das schon bekommen.`}));
@@ -23,7 +26,7 @@ export function recommend(p){
   const tags=tagsOf(p),owned=ownedOf(p),good=[],skip=[];
   CATALOG.forEach(it=>{
     const ex=excluded(p,it);
-    if(ex){skip.push({it,why:ex});return}
+    if(ex){if(ex!==AGE)skip.push({it,why:ex});return}
     let sc=0;const why=[];
     const comp=it.comp&&owned.find(o=>o.kw.some(k=>same(k,it.comp)));
     if(comp){sc+=4;why.push(`${p.name} besitzt bereits <b>${esc(comp.t)}</b>. Das hier ergänzt es.`)}
