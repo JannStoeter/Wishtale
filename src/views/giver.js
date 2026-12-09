@@ -10,6 +10,7 @@ import { WishCard, WishRow } from './card.js';
 import { Tip } from './tips.js';
 import { AMAZON_DISCLOSURE, searchUrl } from '../lib/shops.js';
 import { IdeaCard } from './inspiration.js';
+import { wishGlyph } from '../lib/wishicon.js';
 import { PastGifts } from './given.js';
 import { ideasOf, aiStatus, gkey } from '../lib/ideas.js';
 import { AiLoading } from './ailoading.js';
@@ -107,7 +108,7 @@ export function WishList(p,{preview=false}={}){
   const html=`<section id="wunschliste" aria-label="Wunschliste von ${esc(p.name)}">
    <div class="row" style="justify-content:space-between;margin-bottom:8px"><div><p class="eyebrow">Wunschliste · ${only?`${shown.length} offen`:`${all.length} ${all.length===1?'Wunsch':'Wünsche'}`}</p><h2 style="font-size:clamp(30px,4vw,44px)">${p.occasion?'Die Wünsche':`Was ${esc(p.name)} sich wünscht`}</h2></div>
     <div class="row" style="gap:8px">${preview?'':`<div class="seg" role="group" aria-label="Filter"><button class="${!only?'on':''}" data-act="onlyopen" data-v="0">Alle</button><button class="${only?'on':''}" data-act="onlyopen" data-v="1">Nur offene${free!==all.length?` (${free})`:''}</button></div>`}${sortSeg()}<span class="desk-only">${densSeg(all.length)}</span></div></div>
-   <p class="muted" style="font-size:14px;margin-bottom:14px">${ic('lock','sm')} ${p.managed?`${esc(p.parent||'Die Eltern')} sieht, was reserviert ist, ${esc(p.name)} nicht.`:`Tippe bei einem Wunsch auf „Reservieren“, dann schenkt niemand doppelt. Deine Reservierung bleibt anonym, ${p.occasion?'niemand erfährt, von wem das Geschenk kommt':`und ${esc(p.name)} erfährt nie davon`}.`}</p>
+   <p class="muted" style="font-size:14px;margin-bottom:14px">${ic('lock','sm')} ${p.managed?`${p.parent?`${esc(p.parent)} sieht`:'Die Eltern sehen'}, was reserviert ist, ${esc(p.name)} nicht.`:`Tippe bei einem Wunsch auf „Reservieren“, dann schenkt niemand doppelt. Deine Reservierung bleibt anonym, ${p.occasion?'niemand erfährt, von wem das Geschenk kommt':`und ${esc(p.name)} erfährt nie davon`}.`}</p>
    ${preview?'':Tip('guest')}
    ${PrioKey()}<div class="${useList(all.length)?'wlist':'wgrid'}">${shown.map(cardOf).join('')||`<p class="muted">Alle Wünsche sind schon vergeben. Schau dir unten die Ideen an.</p>`}</div></section>`;
   return {html,open:free,count:all.length};
@@ -153,7 +154,7 @@ export function Ideen(p){
 }
 export function RecCard(g){
   const {it,why}=g,saved=S.ui.saved[it.id];
-  return `<article class="rec">${art(it.a,CATS.find(c=>c.id===it.c).t)}<div>
+  return `<article class="rec"><span class="art mono t${(CATS.find(c=>c.id===it.c)?.t??0)%6}" aria-hidden="true">${wishGlyph(it.t,it.c)}</span><div>
    <h3>${esc(it.t)}</h3>
    <p class="why">${why.slice(0,3).join(' ')}</p>
    <div class="row" style="gap:6px"><span class="chip" title="Schätzung, kein Live-Preis">Preisrahmen ca. ${money(it.p)}</span><span class="chip ${it.k==='erlebnis'?'gold':''}">${it.k==='erlebnis'?'Erlebnis':'Geschenk'}</span>${it.k==='ding'?`<a class="btn amz sm" href="${searchUrl.amazon(it.q||it.t)}" target="_blank" rel="noopener noreferrer sponsored nofollow">Bei Amazon suchen</a>`:''}<button class="chip ${saved?'on':''}" data-act="save" data-id="${it.id}" aria-pressed="${!!saved}">${saved?'Gemerkt':'Merken'}</button></div></div></article>`;

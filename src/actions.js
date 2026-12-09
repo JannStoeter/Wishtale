@@ -684,7 +684,7 @@ readlink(el,auto){
  },
  save(el){const id=el.dataset.id;S.ui.saved[id]=!S.ui.saved[id];render()},
  kind(el){S.ui.kind=el.dataset.v;render()},
- acct(el){switchTo(el.dataset.id);render(true)},
+ acct(el){switchTo(el.dataset.id);if(/^#p\//.test(location.hash)){location.hash='#wuensche';return}render(true)}, // aus einer Gastansicht (#p/…) führt der Wechsel zur Wunschliste des gewählten Profils, sonst bliebe die fremde Seite stehen
  occnew(){S.ui.occEdit=null;S.ui.modal='occlist';render();setTimeout(()=>document.getElementById('on')?.focus({preventScroll:true}),30)},
  occedit(){if(!S.me.occasion)return;S.ui.occEdit=S.ui.acct;S.ui.modal='occlist';render()},
  occdel(el){ // Anlass-Liste mit allen Wünschen löschen, die eigene Wunschliste bleibt
