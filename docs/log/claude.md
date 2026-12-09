@@ -619,7 +619,7 @@ Einträge nach `docs/log/README.md`, neue Einträge ans Ende.
 
 ## 2026-12-09 · Gastansicht von Kind-Konten: Katalog-Ideen nach Alter
 - Auftrag: Jann im Projekt (Prüfung der Kind-Konten Marje und Sophia, „SIKU Traktor für ein 9-jähriges Mädchen“, „Bewusst ausgelassen“ mit Kaffee-Ideen)
-- Geändert: src/data/content.js (Kinder-Ideen mit `ages`), src/logic.js (`AGE`, Alter prüfen, Altersgründe nicht unter „Bewusst ausgelassen“), src/views/giver.js (Katalog-Karten mit Symbol statt Stockfoto, „Die Eltern sehen“)
+- Geändert: src/data/content.js (Kinder-Ideen mit `ages`), src/logic.js (`AGE`, Alter prüfen, Altersgründe nicht unter „Bewusst ausgelassen“), src/views/giver.js (Katalog-Karten mit Symbol statt Stockfoto, „Die Eltern sehen“), src/actions.js (`acct`: Profilwechsel aus einer Gastansicht `#p/…` führt zur Wunschliste des gewählten Profils, vorher blieb Marjes Gastseite stehen)
 - Geprüft: ESLint, Build, Gastansicht beider Kinder lokal gegen die echte Datenbank gerendert
 - Datenbank und Dienste: keine
 - Zurücknehmen: Merge-Commit reverten
