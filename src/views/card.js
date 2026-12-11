@@ -52,7 +52,7 @@ export function WishRow(w,p,o={}){
   const {pr,line}=wishLine(w,p);
   const price=wPrice(w);
   const res=o.reserve?`<button class="wres" data-act="${o.reserve==='preview'?'previewres':'reserve'}" data-id="${w.id}" aria-label="${esc(w.t)} reservieren">Reservieren</button>`:'';
-  const row=`<div class="wrow ${o.taken?'taken':''} ${o.dim?'dim':''} ${w.status==='selbst'?'done':''} ${res?'has-res':''}" role="button" tabindex="0" data-act="wopen" data-id="${w.id}" data-ctx="${o.ctx||'guest'}">
+  const row=`<div class="wrow ${o.status?'st-'+o.status.tone:''} ${o.taken?'taken':''} ${o.dim?'dim':''} ${w.status==='selbst'?'done':''} ${res?'has-res':''}" role="button" tabindex="0" data-act="wopen" data-id="${w.id}" data-ctx="${o.ctx||'guest'}">
    <span class="wrow-img">${WishArt(w,pr)}</span>
    <div class="wrow-b"><span class="wt">${esc(w.t)}</span><span class="wp">${esc(line)}</span>${noteOf(w)}${o.meta?`<span class="wm">${o.meta}</span>`:''}</div>
    <div class="wrow-m">${price?`<span class="wprice">${price}</span>`:''}${o.status?`<span class="wstate ${o.status.tone}">${ic('lock','sm')}${esc(o.status.text)}</span>`:''}<span class="dots" title="${PRIO[w.prio]}" aria-label="Priorität: ${PRIO[w.prio]}">${[1,2,3].map(n=>`<i class="${n<=w.prio?'on':''}"></i>`).join('')}</span></div>
@@ -65,7 +65,7 @@ export function WishRow(w,p,o={}){
 export function WishCard(w,p,o={}){
   const {pr,line}=wishLine(w,p);
   const res=o.reserve?`<button class="wres" data-act="${o.reserve==='preview'?'previewres':'reserve'}" data-id="${w.id}" aria-label="${esc(w.t)} reservieren">Reservieren</button>`:'';
-  const card=`<div class="wcard compact ${noteOf(w)?'has-note':''} ${o.taken?'taken':''} ${o.dim?'dim':''} ${w.status==='selbst'?'done':''} ${res?'has-res':''}" role="button" tabindex="0" data-act="wopen" data-id="${w.id}" data-ctx="${o.ctx||'guest'}">
+  const card=`<div class="wcard compact ${o.status?'st-'+o.status.tone:''} ${noteOf(w)?'has-note':''} ${o.taken?'taken':''} ${o.dim?'dim':''} ${w.status==='selbst'?'done':''} ${res?'has-res':''}" role="button" tabindex="0" data-act="wopen" data-id="${w.id}" data-ctx="${o.ctx||'guest'}">
    <div class="wmedia">${WishArt(w,pr)}
     <div class="top"><span class="tag">${esc(cat(w.c).n)}</span><span class="dots" title="${PRIO[w.prio]}" aria-label="Priorität: ${PRIO[w.prio]}">${[1,2,3].map(n=>`<i class="${n<=w.prio?'on':''}"></i>`).join('')}</span></div>
     ${o.status?`<span class="wstate ${o.status.tone}">${ic('lock','sm')}${esc(o.status.text)}</span>`:''}

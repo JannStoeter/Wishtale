@@ -8,3 +8,4 @@ umgesetzt: offen
 - Liste und Karte (`.wstate`): „Reserviert“ als gefüllte, warme Marke (`--warn`), „Von dir reserviert“ und „Von dir gekauft“ in Grün (`--ok`), weiße Schrift.
 - Wunschansicht (Gastansicht): dieselbe Marke über dem Titel (`.wstate-chip`), dazu der Hinweis „Dieser Wunsch ist schon reserviert.“ als getönter Kasten (`.banner.res`).
 - Die beschenkte Person sieht weiterhin nichts davon.
+- Nachtrag (Jann, 11.12.2026: „Die Änderung in der Ansicht ist nicht da und in der Liste fehlt die farbige Hinterlegung“): Zeilen und Karten mit Status farbig hinterlegt (`st-res`, `st-me`), Marke und Hinweis auch in der Wunschansicht eines Kind-Kontos für die Eltern.

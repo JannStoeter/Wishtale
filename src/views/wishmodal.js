@@ -157,7 +157,10 @@ export function WishModal() {
   }
 
   // Auch in der Wunschansicht sofort sehen, dass der Wunsch vergeben ist (Jann, 2026-12-11), gleiche Marke wie in der Liste
-  const badge = ctx !== 'guest' ? '' : w.bought && mine ? `<span class="wstate-chip me">${ic('check', 'sm')}Von dir gekauft</span>` : mine ? `<span class="wstate-chip me">${ic('lock', 'sm')}Von dir reserviert</span>` : taken ? `<span class="wstate-chip res">${ic('lock', 'sm')}Reserviert</span>` : '';
+  // Eltern eines Kind-Kontos sehen in der eigenen Ansicht, was reserviert oder gekauft ist (wie in der Liste)
+  const kidSt = ctx === 'own' && p.managed && !p.occasion && (w.res || w.bought);
+  if (kidSt) state = `<div class="banner ${w.bought ? 'green' : 'res'}">${ic('lock')}<span><b>${w.bought ? 'Dieser Wunsch ist schon gekauft.' : 'Dieser Wunsch ist schon reserviert.'}</b> ${esc(p.name)} sieht davon nichts, die Überraschung bleibt also bestehen.</span></div>`;
+  const badge = kidSt ? `<span class="wstate-chip ${w.bought ? 'me' : 'res'}">${ic(w.bought ? 'check' : 'lock', 'sm')}${w.bought ? 'Gekauft' : 'Reserviert'}</span>` : ctx !== 'guest' ? '' : w.bought && mine ? `<span class="wstate-chip me">${ic('check', 'sm')}Von dir gekauft</span>` : mine ? `<span class="wstate-chip me">${ic('lock', 'sm')}Von dir reserviert</span>` : taken ? `<span class="wstate-chip res">${ic('lock', 'sm')}Reserviert</span>` : '';
 
   let footer = '';
   if (ctx === 'guest') {

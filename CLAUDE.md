@@ -147,4 +147,4 @@
 
 - Notiz sichtbar (148, Jann): Die Notiz eines Wunsches steht auf Karte und Listenzeile als ruhiger Kasten (`.wnote`, `noteOf()` in `src/views/card.js`, zwei Zeilen), auch in der Gastansicht, und in der Wunschansicht ungekürzt mit Überschrift „Notiz“ (`.wm-note`).
 
-- Reserviert deutlicher (149, Jann): In der Gastansicht ist der Status eine gefüllte Marke (`.wstate`, „Reserviert“ warm, „Von dir reserviert/gekauft“ grün), in der Wunschansicht dieselbe Marke über dem Titel (`.wstate-chip`, `badge` in `src/views/wishmodal.js`) und der Hinweis als `.banner.res`.
+- Reserviert deutlicher (149, Jann): In der Gastansicht ist der Status eine gefüllte Marke (`.wstate`, „Reserviert“ warm, „Von dir reserviert/gekauft“ grün), in der Wunschansicht dieselbe Marke über dem Titel (`.wstate-chip`, `badge` in `src/views/wishmodal.js`) und der Hinweis als `.banner.res`. Reservierte und gekaufte Wünsche sind in Liste und Karte farbig hinterlegt (`st-res`, `st-me` aus `o.status`), auch in der eigenen Liste eines Kind-Kontos; dort zeigt auch die Wunschansicht Marke und Hinweis (`kidSt`).

@@ -421,6 +421,9 @@ input[type=range]{accent-color:var(--accent);width:140px}
 .wstate-chip{display:inline-flex;gap:6px;align-items:center;padding:5px 12px;border-radius:99px;font-size:13px;font-weight:700;color:#fff;margin-bottom:8px}
 .wstate-chip.res{background:var(--warn)}.wstate-chip.me{background:var(--ok)}
 .banner.res{background:#F6E4D4;color:#5A3010}.banner.res .ico{color:var(--warn)}
+/* Reservierte Wünsche farbig hinterlegt (149, Nachtrag Jann) */
+.wrow.st-res{background:#FBEEE3;box-shadow:inset 4px 0 0 var(--warn)}.wrow.st-me{background:#EAF1E6;box-shadow:inset 4px 0 0 var(--ok)}
+.wcard.st-res{background:#FBEEE3;border-color:#E9C9AE}.wcard.st-me{background:#EAF1E6;border-color:#C5D6BE}
 .wcard.taken .wmedia .art{filter:grayscale(.75) brightness(1.05)}
 .wcard.taken .wt{color:var(--muted)}
 .wcard.dim{opacity:1}.wcard.dim .wmedia .art{opacity:.75}
@@ -744,7 +747,7 @@ mark.todo{background:#F5D98B;color:#3A2A00;padding:0 4px;border-radius:4px}
 .wrow .wstate{position:static;padding:4px 10px;font-size:12.5px;box-shadow:none}
 .wrow .dots{padding:0;background:none}
 .wrow.taken .wrow-img,.wrow.dim .wrow-img{opacity:.55}
-.wrow.taken{background:var(--bg)}
+.wrow.taken:not(.st-res){background:var(--bg)}
 .wrow.done .wt{text-decoration:line-through}
 /* Bitte nicht / Hat schon in der Seitenleiste zum Aufklappen */
 .fact.fold{gap:0}
