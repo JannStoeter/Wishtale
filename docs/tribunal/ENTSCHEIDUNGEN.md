@@ -134,7 +134,7 @@ Stand: 2026-11-26
 | 146 | Erklär-Post Kind-Konto | **Jann im Projekt:** „Ich will jetzt mehr erklär Posts haben“, zuerst Kind-Konto anlegen und gemeinsam verwalten. Karussell `k-kind-konto` im Instagram-Studio mit vier neuen Handy-Szenen. | ja, `01808b6` |
 | 147 | Otto-Links: Bild, Preis, Link-Karte | **Jann im Projekt:** „Wieder kein Bild“ und „da muss das Produkt eigentlich sichtbar angezeigt werden und dann geht man nur noch auf einen Haken“. Zweiter Leseversuch mit Browserkennung, Suchmaschinen-Ausweg für lange Adressen, Link-Karte mit Haken zum Speichern. | ja, offen |
 | 148 | Notiz auf der Wunschkarte | **Jann im Projekt:** „kannst du bitte die Notizen zu einem Artikel direkt vorne in der Ansicht erscheint?“ Notiz als ruhiger Kasten auf Karte und Listenzeile (auch Gastansicht), in der Wunschansicht mit Überschrift „Notiz“. | ja, `c51ac80` |
-| 149 | Reserviert deutlicher | **Jann im Projekt:** „Kannst du den Reserviert Hinweis etwas verstärken? Und auch wenn man auf das Produkt klickt muss man es noch sehen“ Gefüllte Marke in Liste und Karte, dieselbe Marke über dem Titel der Wunschansicht und ein kräftigerer Hinweis. | ja, offen |
+| 149 | Reserviert deutlicher | **Jann im Projekt:** „Kannst du den Reserviert Hinweis etwas verstärken? Und auch wenn man auf das Produkt klickt muss man es noch sehen“ Gefüllte Marke in Liste und Karte, dieselbe Marke über dem Titel der Wunschansicht und ein kräftigerer Hinweis, Nachtrag mit farbiger Hinterlegung und Kind-Konten. | ja, `73e71df` |
 
 ## Offen (noch kein Urteil)
 Alle offenen Punkte des Projekts liegen als Ordner in `docs/tribunal/`. Jann entscheidet auf der Entwickler-Seite, ob er dazu Meinungen möchte.
