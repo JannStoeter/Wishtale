@@ -623,3 +623,10 @@ Einträge nach `docs/log/README.md`, neue Einträge ans Ende.
 - Geprüft: ESLint, Build, Gastansicht beider Kinder lokal gegen die echte Datenbank gerendert
 - Datenbank und Dienste: keine
 - Zurücknehmen: Merge-Commit reverten
+
+## 2026-12-11 · Reserviert-Hinweis deutlicher (149)
+- Auftrag: Jann im Projekt („den Reserviert Hinweis etwas verstärken … auch wenn man auf das Produkt klickt“)
+- Geändert: src/styles/main.css (`.wstate` gefüllt, `.wstate-chip`, `.banner.res`), src/views/wishmodal.js (Marke über dem Titel, Hinweistext), CLAUDE.md, Dev 149
+- Geprüft: ESLint, Build, Gastliste und Wunschansicht am Handy gerendert (Playwright, Demo)
+- Datenbank und Dienste: Eintrag 149 in tribunal_verdicts
+- Zurücknehmen: Merge-Commit reverten

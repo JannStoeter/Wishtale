@@ -146,3 +146,5 @@
 - Otto-Links und Link-Karte (147, Jann): Otto antwortet dem Leser aus Vercel mit Fehlern, darum fragt `fetchPage()` nach einem Fehlerstatus einmal mit Browserkennung nach (Log `seite-status`). Lässt sich ein eigener Link nicht lesen, sucht `titleForLink()` die Seite auch mit den Wörtern der Adresse, `imageForWish()` nimmt dann ihr Vorschaubild (`via: 'link-suche'`). Im Wunschdialog steht, was aus dem eigenen Link kommt, als Karte mit Bild, Name, Preis und Shop (`LinkCard()` in `src/views/wishprev.js`), der runde Haken speichert (`wrsave`).
 
 - Notiz sichtbar (148, Jann): Die Notiz eines Wunsches steht auf Karte und Listenzeile als ruhiger Kasten (`.wnote`, `noteOf()` in `src/views/card.js`, zwei Zeilen), auch in der Gastansicht, und in der Wunschansicht ungekürzt mit Überschrift „Notiz“ (`.wm-note`).
+
+- Reserviert deutlicher (149, Jann): In der Gastansicht ist der Status eine gefüllte Marke (`.wstate`, „Reserviert“ warm, „Von dir reserviert/gekauft“ grün), in der Wunschansicht dieselbe Marke über dem Titel (`.wstate-chip`, `badge` in `src/views/wishmodal.js`) und der Hinweis als `.banner.res`.
