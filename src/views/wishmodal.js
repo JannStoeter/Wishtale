@@ -153,8 +153,11 @@ export function WishModal() {
     if (w.bought) state = `<div class="banner green">${ic('check')}<span>Das hast du schon besorgt. Die Überraschung bleibt natürlich bestehen.</span></div>`;
     else if (mine) state = `<div class="banner green">${ic('lock')}<span>Du hast diesen Wunsch reserviert.${chosen ? ` Deine Wahl: <b>${esc(chosen.t)}</b>.` : ''} ${esc(p.name)} erfährt davon nichts.${p.managed ? '' : RememberNote()}</span></div>`;
     if (mine && !w.bought) state += BuyLine(w, o, byAi, chosen);
-    else if (taken) state = `<div class="banner">${ic('lock')}<span>Um diesen Wunsch kümmert sich schon jemand anderes.</span></div>`;
+    else if (taken) state = `<div class="banner res">${ic('lock')}<span><b>Dieser Wunsch ist schon reserviert.</b> Jemand anderes kümmert sich darum, du musst ihn also nicht mehr besorgen.</span></div>`;
   }
+
+  // Auch in der Wunschansicht sofort sehen, dass der Wunsch vergeben ist (Jann, 2026-12-11), gleiche Marke wie in der Liste
+  const badge = ctx !== 'guest' ? '' : w.bought && mine ? `<span class="wstate-chip me">${ic('check', 'sm')}Von dir gekauft</span>` : mine ? `<span class="wstate-chip me">${ic('lock', 'sm')}Von dir reserviert</span>` : taken ? `<span class="wstate-chip res">${ic('lock', 'sm')}Reserviert</span>` : '';
 
   let footer = '';
   if (ctx === 'guest') {
@@ -172,6 +175,7 @@ export function WishModal() {
     <span class="wm-img">${WishArt(w, null)}</span>
     <div>
      <p class="eyebrow">${esc(meta.join(' · '))}</p>
+     ${badge}
      <h2 id="mt">${esc(w.t)}</h2>
      ${w.note ? `<p class="wm-note"><span>Notiz</span>${esc(w.note)}</p>` : ''}
      ${w.via ? `<span class="chip gold" style="margin-top:8px">Tipp von ${esc(viaName(w.via))}</span>` : ''}
