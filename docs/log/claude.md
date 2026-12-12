@@ -630,3 +630,10 @@ Einträge nach `docs/log/README.md`, neue Einträge ans Ende.
 - Geprüft: ESLint, Build, Gastliste und Wunschansicht am Handy gerendert (Playwright, Demo)
 - Datenbank und Dienste: Eintrag 149 in tribunal_verdicts
 - Zurücknehmen: Merge-Commit reverten
+
+## 2026-12-11 · Nachtrag 149: farbige Hinterlegung und Kind-Konten
+- Auftrag: Jann im Projekt („Die Änderung in der Ansicht ist nicut da und in der Liste fehlt die farbige Hinterlegung“)
+- Geändert: src/views/card.js (Klassen `st-<ton>`), src/views/wishmodal.js (`kidSt`), src/styles/main.css, CLAUDE.md, Dev 149
+- Geprüft: ESLint, Build, Kind-Konto (Liste, Wunschansicht) und Gastliste am Handy gerendert (Playwright, Demo)
+- Datenbank und Dienste: keine
+- Zurücknehmen: Merge-Commit reverten
